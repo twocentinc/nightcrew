@@ -1636,7 +1636,9 @@
                   "enum": [
                     "text/plain",
                     "application/json",
-                    "audio/wav"
+                    "audio/wav",
+                    "image/png",
+                    "image/jpeg"
                   ],
                   "type": "string"
                 },
@@ -2777,7 +2779,9 @@
                                     "enum": [
                                       "text/plain",
                                       "application/json",
-                                      "audio/wav"
+                                      "audio/wav",
+                                      "image/png",
+                                      "image/jpeg"
                                     ],
                                     "type": "string"
                                   },
@@ -3912,7 +3916,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -4080,7 +4086,9 @@
                                             "enum": [
                                               "text/plain",
                                               "application/json",
-                                              "audio/wav"
+                                              "audio/wav",
+                                              "image/png",
+                                              "image/jpeg"
                                             ],
                                             "type": "string"
                                           },
@@ -4511,7 +4519,9 @@
                                       "enum": [
                                         "text/plain",
                                         "application/json",
-                                        "audio/wav"
+                                        "audio/wav",
+                                        "image/png",
+                                        "image/jpeg"
                                       ],
                                       "type": "string"
                                     },
@@ -7396,7 +7406,9 @@
                         "enum": [
                           "text/plain",
                           "application/json",
-                          "audio/wav"
+                          "audio/wav",
+                          "image/png",
+                          "image/jpeg"
                         ],
                         "type": "string"
                       },
@@ -7771,7 +7783,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -8190,7 +8204,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -8590,7 +8606,9 @@
                               "enum": [
                                 "text/plain",
                                 "application/json",
-                                "audio/wav"
+                                "audio/wav",
+                                "image/png",
+                                "image/jpeg"
                               ],
                               "type": "string"
                             },
@@ -9926,7 +9944,9 @@
                                     "enum": [
                                       "text/plain",
                                       "application/json",
-                                      "audio/wav"
+                                      "audio/wav",
+                                      "image/png",
+                                      "image/jpeg"
                                     ],
                                     "type": "string"
                                   },
@@ -11061,7 +11081,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -11229,7 +11251,9 @@
                                             "enum": [
                                               "text/plain",
                                               "application/json",
-                                              "audio/wav"
+                                              "audio/wav",
+                                              "image/png",
+                                              "image/jpeg"
                                             ],
                                             "type": "string"
                                           },
@@ -11660,7 +11684,9 @@
                                       "enum": [
                                         "text/plain",
                                         "application/json",
-                                        "audio/wav"
+                                        "audio/wav",
+                                        "image/png",
+                                        "image/jpeg"
                                       ],
                                       "type": "string"
                                     },
@@ -12147,7 +12173,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -12750,7 +12778,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -13004,7 +13034,9 @@
                     "enum": [
                       "text/plain",
                       "application/json",
-                      "audio/wav"
+                      "audio/wav",
+                      "image/png",
+                      "image/jpeg"
                     ],
                     "type": "string"
                   },
@@ -13269,7 +13301,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -13681,7 +13715,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -13941,7 +13977,9 @@
                     "enum": [
                       "text/plain",
                       "application/json",
-                      "audio/wav"
+                      "audio/wav",
+                      "image/png",
+                      "image/jpeg"
                     ],
                     "type": "string"
                   },
@@ -14070,7 +14108,9 @@
                     "enum": [
                       "text/plain",
                       "application/json",
-                      "audio/wav"
+                      "audio/wav",
+                      "image/png",
+                      "image/jpeg"
                     ],
                     "type": "string"
                   },
@@ -14334,7 +14374,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -14587,7 +14629,9 @@
                   "enum": [
                     "text/plain",
                     "application/json",
-                    "audio/wav"
+                    "audio/wav",
+                    "image/png",
+                    "image/jpeg"
                   ],
                   "type": "string"
                 },
@@ -14854,7 +14898,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -15237,7 +15283,9 @@
                         "enum": [
                           "text/plain",
                           "application/json",
-                          "audio/wav"
+                          "audio/wav",
+                          "image/png",
+                          "image/jpeg"
                         ],
                         "type": "string"
                       },
@@ -15606,7 +15654,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -16720,7 +16770,9 @@
                     "enum": [
                       "text/plain",
                       "application/json",
-                      "audio/wav"
+                      "audio/wav",
+                      "image/png",
+                      "image/jpeg"
                     ],
                     "type": "string"
                   },
@@ -17020,7 +17072,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -17295,7 +17349,9 @@
                         "enum": [
                           "text/plain",
                           "application/json",
-                          "audio/wav"
+                          "audio/wav",
+                          "image/png",
+                          "image/jpeg"
                         ],
                         "type": "string"
                       },
@@ -17582,7 +17638,9 @@
                     "enum": [
                       "text/plain",
                       "application/json",
-                      "audio/wav"
+                      "audio/wav",
+                      "image/png",
+                      "image/jpeg"
                     ],
                     "type": "string"
                   },
@@ -18193,6 +18251,23 @@
           "available": {
             "type": "boolean"
           },
+          "images": {
+            "additionalProperties": false,
+            "properties": {
+              "adapterSupported": {
+                "type": "boolean"
+              },
+              "modelVerified": {
+                "const": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "adapterSupported",
+              "modelVerified"
+            ],
+            "type": "object"
+          },
           "interruption": {
             "const": "unverified",
             "type": "string"
@@ -18261,6 +18336,7 @@
           "slotIDs",
           "tools",
           "audio",
+          "images",
           "streaming",
           "interruption",
           "limitations"
@@ -20118,7 +20194,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -21253,7 +21331,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -21421,7 +21501,9 @@
                                         "enum": [
                                           "text/plain",
                                           "application/json",
-                                          "audio/wav"
+                                          "audio/wav",
+                                          "image/png",
+                                          "image/jpeg"
                                         ],
                                         "type": "string"
                                       },
@@ -21852,7 +21934,9 @@
                                   "enum": [
                                     "text/plain",
                                     "application/json",
-                                    "audio/wav"
+                                    "audio/wav",
+                                    "image/png",
+                                    "image/jpeg"
                                   ],
                                   "type": "string"
                                 },
@@ -23664,7 +23748,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -24799,7 +24885,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -24967,7 +25055,9 @@
                                         "enum": [
                                           "text/plain",
                                           "application/json",
-                                          "audio/wav"
+                                          "audio/wav",
+                                          "image/png",
+                                          "image/jpeg"
                                         ],
                                         "type": "string"
                                       },
@@ -25398,7 +25488,9 @@
                                   "enum": [
                                     "text/plain",
                                     "application/json",
-                                    "audio/wav"
+                                    "audio/wav",
+                                    "image/png",
+                                    "image/jpeg"
                                   ],
                                   "type": "string"
                                 },
@@ -25727,7 +25819,9 @@
                   "enum": [
                     "text/plain",
                     "application/json",
-                    "audio/wav"
+                    "audio/wav",
+                    "image/png",
+                    "image/jpeg"
                   ],
                   "type": "string"
                 },
@@ -26876,7 +26970,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -28011,7 +28107,9 @@
                             "enum": [
                               "text/plain",
                               "application/json",
-                              "audio/wav"
+                              "audio/wav",
+                              "image/png",
+                              "image/jpeg"
                             ],
                             "type": "string"
                           },
@@ -28179,7 +28277,9 @@
                                         "enum": [
                                           "text/plain",
                                           "application/json",
-                                          "audio/wav"
+                                          "audio/wav",
+                                          "image/png",
+                                          "image/jpeg"
                                         ],
                                         "type": "string"
                                       },
@@ -28610,7 +28710,9 @@
                                   "enum": [
                                     "text/plain",
                                     "application/json",
-                                    "audio/wav"
+                                    "audio/wav",
+                                    "image/png",
+                                    "image/jpeg"
                                   ],
                                   "type": "string"
                                 },
@@ -29199,7 +29301,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -29504,7 +29608,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -29802,7 +29908,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -30095,7 +30203,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -30416,7 +30526,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -30709,7 +30821,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -31009,7 +31123,9 @@
                                     "enum": [
                                       "text/plain",
                                       "application/json",
-                                      "audio/wav"
+                                      "audio/wav",
+                                      "image/png",
+                                      "image/jpeg"
                                     ],
                                     "type": "string"
                                   },
@@ -31136,7 +31252,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -31436,7 +31554,9 @@
                                     "enum": [
                                       "text/plain",
                                       "application/json",
-                                      "audio/wav"
+                                      "audio/wav",
+                                      "image/png",
+                                      "image/jpeg"
                                     ],
                                     "type": "string"
                                   },
@@ -31563,7 +31683,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -31939,7 +32061,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -32232,7 +32356,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -32525,7 +32651,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -32818,7 +32946,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -33111,7 +33241,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -33404,7 +33536,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -33728,7 +33862,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -34021,7 +34157,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -34319,7 +34457,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -34621,7 +34761,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -34923,7 +35065,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -35225,7 +35369,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -35562,7 +35708,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -35910,7 +36058,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -36249,7 +36399,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -36550,7 +36702,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -36866,7 +37020,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -37171,7 +37327,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -37484,7 +37642,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -37815,7 +37975,9 @@
                                 "enum": [
                                   "text/plain",
                                   "application/json",
-                                  "audio/wav"
+                                  "audio/wav",
+                                  "image/png",
+                                  "image/jpeg"
                                 ],
                                 "type": "string"
                               },
@@ -38970,6 +39132,23 @@
                     "available": {
                       "type": "boolean"
                     },
+                    "images": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "adapterSupported": {
+                          "type": "boolean"
+                        },
+                        "modelVerified": {
+                          "const": false,
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "adapterSupported",
+                        "modelVerified"
+                      ],
+                      "type": "object"
+                    },
                     "interruption": {
                       "const": "unverified",
                       "type": "string"
@@ -39038,6 +39217,7 @@
                     "slotIDs",
                     "tools",
                     "audio",
+                    "images",
                     "streaming",
                     "interruption",
                     "limitations"
@@ -39875,7 +40055,9 @@
                                   "enum": [
                                     "text/plain",
                                     "application/json",
-                                    "audio/wav"
+                                    "audio/wav",
+                                    "image/png",
+                                    "image/jpeg"
                                   ],
                                   "type": "string"
                                 },
@@ -41446,7 +41628,9 @@
                       "enum": [
                         "text/plain",
                         "application/json",
-                        "audio/wav"
+                        "audio/wav",
+                        "image/png",
+                        "image/jpeg"
                       ],
                       "type": "string"
                     },
@@ -41623,7 +41807,9 @@
                           "enum": [
                             "text/plain",
                             "application/json",
-                            "audio/wav"
+                            "audio/wav",
+                            "image/png",
+                            "image/jpeg"
                           ],
                           "type": "string"
                         },
@@ -41830,7 +42016,9 @@
                           "enum": [
                             "text/plain",
                             "application/json",
-                            "audio/wav"
+                            "audio/wav",
+                            "image/png",
+                            "image/jpeg"
                           ],
                           "type": "string"
                         },
@@ -42001,7 +42189,9 @@
                   "enum": [
                     "text/plain",
                     "application/json",
-                    "audio/wav"
+                    "audio/wav",
+                    "image/png",
+                    "image/jpeg"
                   ],
                   "type": "string"
                 },
@@ -42135,7 +42325,9 @@
                       "enum": [
                         "text/plain",
                         "application/json",
-                        "audio/wav"
+                        "audio/wav",
+                        "image/png",
+                        "image/jpeg"
                       ],
                       "type": "string"
                     },
@@ -42350,7 +42542,9 @@
                         "enum": [
                           "text/plain",
                           "application/json",
-                          "audio/wav"
+                          "audio/wav",
+                          "image/png",
+                          "image/jpeg"
                         ],
                         "type": "string"
                       },
@@ -42536,7 +42730,9 @@
                       "enum": [
                         "text/plain",
                         "application/json",
-                        "audio/wav"
+                        "audio/wav",
+                        "image/png",
+                        "image/jpeg"
                       ],
                       "type": "string"
                     },
@@ -42702,7 +42898,9 @@
                           "enum": [
                             "text/plain",
                             "application/json",
-                            "audio/wav"
+                            "audio/wav",
+                            "image/png",
+                            "image/jpeg"
                           ],
                           "type": "string"
                         },

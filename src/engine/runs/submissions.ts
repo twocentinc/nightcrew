@@ -64,7 +64,7 @@ export class Runs {
         (m) => m.modelID === modelID,
       ) ?? fail("unknown_model");
     try {
-      validateAttachments([{ ...message, role: "user" }], model.kind);
+      validateAttachments([{ ...message, role: "user" }], model.kind, model.projectorPath);
     } catch {
       fail("invalid_attachments");
     }

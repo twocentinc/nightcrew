@@ -26,6 +26,7 @@ export const capabilitiesSchema = z.strictObject({
       slotIDs: z.array(z.string()),
       tools: capability,
       audio: capability,
+      images: capability,
       streaming: capability,
       interruption: z.literal("unverified"),
       limitations: z.array(z.string()),
@@ -102,6 +103,10 @@ export async function capabilities(
         .sort(),
       tools: { adapterSupported: chat, modelVerified: false as const },
       audio: { adapterSupported: !chat, modelVerified: false as const },
+      images: {
+        adapterSupported: chat && !!model.projectorPath,
+        modelVerified: false as const,
+      },
       streaming: { adapterSupported: chat, modelVerified: false as const },
       interruption: "unverified" as const,
       limitations: [

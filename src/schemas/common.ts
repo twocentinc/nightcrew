@@ -6,7 +6,13 @@ export const timestamp = z.iso.datetime();
 export const toolID = id;
 export const attachmentSchema = z.strictObject({
   name: z.string().min(1).max(255),
-  mediaType: z.enum(["text/plain", "application/json", "audio/wav"]),
+  mediaType: z.enum([
+    "text/plain",
+    "application/json",
+    "audio/wav",
+    "image/png",
+    "image/jpeg",
+  ]),
   dataBase64: z.string().max(12_000_000),
 });
 export const userMessageSchema = z.strictObject({
@@ -69,13 +75,104 @@ export type Message = z.infer<typeof messageSchema>;
 export type UserMessage = z.infer<typeof userMessageSchema>;
 export type ChatInput = z.infer<typeof chatInputSchema>;
 export const terminal = (state: string) =>
-  ["completed", "invalidOutput", "failed", "cancelled", "timedOut", "interrupted"].includes(
-    state,
-  );
+  [
+    "completed",
+    "invalidOutput",
+    "failed",
+    "cancelled",
+    "timedOut",
+    "interrupted",
+  ].includes(state);
 export const now = () => new Date().toISOString();
+export const isImageAttachment = (
+  a: Pick<Message["attachments"][number], "mediaType">,
+) => a.mediaType === "image/png" || a.mediaType === "image/jpeg";
+
+// Validate the image envelope and dimensions before handing decoding to llama.cpp.
+// Bound decoded work as well as the existing compressed-byte limit.
+export function validateImage(
+  data: Buffer,
+  mediaType: "image/png" | "image/jpeg",
+) {
+  let width = 0,
+    height = 0;
+  if (mediaType === "image/png") {
+    if (
+      !data
+        .subarray(0, 8)
+        .equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    )
+      throw new Error("Invalid PNG signature");
+    let header = false,
+      pixels = false,
+      ended = false;
+    for (let offset = 8; offset + 12 <= data.length; ) {
+      const length = data.readUInt32BE(offset);
+      const end = offset + 12 + length;
+      if (end > data.length) throw new Error("Truncated PNG chunk");
+      const type = data.toString("ascii", offset + 4, offset + 8);
+      if (!header) {
+        if (type !== "IHDR" || length !== 13)
+          throw new Error("Invalid PNG header");
+        width = data.readUInt32BE(offset + 8);
+        height = data.readUInt32BE(offset + 12);
+        header = true;
+      } else if (type === "IHDR") throw new Error("Duplicate PNG header");
+      if (type === "IDAT" && length > 0) pixels = true;
+      if (type === "IEND") {
+        if (length !== 0 || end !== data.length)
+          throw new Error("Invalid PNG end");
+        ended = true;
+        break;
+      }
+      offset = end;
+    }
+    if (!header || !pixels || !ended) throw new Error("Incomplete PNG");
+  } else {
+    if (
+      data.length < 4 ||
+      data.readUInt16BE(0) !== 0xffd8 ||
+      data.readUInt16BE(data.length - 2) !== 0xffd9
+    )
+      throw new Error("Invalid JPEG signature");
+    let scan = false;
+    for (let offset = 2; offset + 4 <= data.length; ) {
+      if (data[offset++] !== 0xff) throw new Error("Invalid JPEG marker");
+      while (data[offset] === 0xff) offset++;
+      const marker = data[offset++];
+      if (offset + 2 > data.length) throw new Error("Truncated JPEG");
+      const length = data.readUInt16BE(offset);
+      if (length < 2 || offset + length > data.length)
+        throw new Error("Truncated JPEG segment");
+      if (marker === 0xda) {
+        scan = true;
+        break;
+      }
+      if ([0xc0, 0xc1, 0xc2].includes(marker!)) {
+        if (length < 8) throw new Error("Invalid JPEG frame");
+        height = data.readUInt16BE(offset + 3);
+        width = data.readUInt16BE(offset + 5);
+      }
+      offset += length;
+    }
+    if (!scan) throw new Error("Missing JPEG scan");
+  }
+  if (
+    !width ||
+    !height ||
+    width > 8192 ||
+    height > 8192 ||
+    width * height > 24_000_000
+  )
+    throw new Error(
+      "Image must be at most 8192 pixels per side and 24 megapixels",
+    );
+}
+
 export function validateAttachments(
   messages: Pick<Message, "content" | "attachments" | "role">[],
   kind: "chat" | "audio",
+  projectorPath?: string | null,
 ) {
   for (const m of messages) {
     let bytes = 0;
@@ -86,7 +183,11 @@ export function validateAttachments(
       if (data.toString("base64") !== a.dataBase64)
         throw new Error("Non-canonical base64");
       bytes += data.length;
-      if (a.mediaType === "audio/wav") {
+      if (isImageAttachment(a)) {
+        if (kind !== "chat" || !projectorPath)
+          throw new Error("Image input requires a chat model with a projector");
+        validateImage(data, a.mediaType as "image/png" | "image/jpeg");
+      } else if (a.mediaType === "audio/wav") {
         if (
           kind !== "audio" ||
           data.length < 44 ||

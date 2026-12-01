@@ -163,7 +163,7 @@ export function compactionRequest(run: Run): CompactionRequest {
           .map(
             (a) =>
               `\n\nAttachment ${JSON.stringify(a.name)} (${a.mediaType}):\n` +
-              (a.mediaType === "audio/wav"
+              ((a.mediaType === "audio/wav" || a.mediaType === "image/png" || a.mediaType === "image/jpeg")
                 ? "[Binary content omitted; do not infer its contents.]"
                 : Buffer.from(a.dataBase64, "base64").toString("utf8")),
           )

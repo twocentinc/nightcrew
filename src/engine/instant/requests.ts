@@ -187,7 +187,13 @@ export class Instant {
       )
         fail("unsupported_model");
       try {
-        validateAttachments(input.messages, "chat");
+        validateAttachments(
+          input.messages,
+          "chat",
+          this.ports.storage.store.config.models.find(
+            (m) => m.modelID === input.modelID,
+          )?.projectorPath,
+        );
       } catch {
         fail("invalid_attachments");
       }
