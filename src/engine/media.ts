@@ -1,4 +1,5 @@
-import type { Message } from "../schemas/common.js";
+import { allowsAttachments, type Message } from "../schemas/common.js";
+import { toolResultSchema } from "../schemas/tool.js";
 
 export const isImageAttachment = (
   a: Pick<Message["attachments"][number], "mediaType">,
@@ -93,8 +94,8 @@ export function validateAttachments(
   for (const m of messages) {
     let bytes = 0;
     for (const a of m.attachments) {
-      if (m.role !== "user")
-        throw new Error("Only user messages may carry attachments");
+      if (!allowsAttachments(m))
+        throw new Error("Only user messages or image tool results may carry attachments");
       const data = Buffer.from(a.dataBase64, "base64");
       if (data.toString("base64") !== a.dataBase64)
         throw new Error("Non-canonical base64");
@@ -163,3 +164,30 @@ export const attachmentText = (attachment: Message["attachments"][number]) =>
   (isImageAttachment(attachment) || attachment.mediaType === "audio/wav"
     ? "[Binary content omitted; do not infer its contents.]"
     : Buffer.from(attachment.dataBase64, "base64").toString("utf8"));
+
+export function toolResult(
+  output: unknown,
+  model?: { kind: "chat" | "audio"; projectorPath?: string | null },
+): Pick<Message, "content" | "attachments"> {
+  try {
+    const result = toolResultSchema.parse(output);
+    if (result.attachments.length) {
+      if (!model) throw Error("Model unavailable");
+      validateAttachments(
+        [{ ...result, role: "tool" }], model.kind, model.projectorPath,
+      );
+    }
+    return result;
+  } catch {
+    return {
+      content: JSON.stringify({
+        ok: false,
+        error: {
+          code: "invalid_tool_output",
+          message: "Tool output must contain content text and optional valid PNG/JPEG attachments. Images must fit the attachment limits and require a vision-capable model.",
+        },
+      }),
+      attachments: [],
+    };
+  }
+}

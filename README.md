@@ -40,7 +40,12 @@ the runnable agents included with Nightcrew.
 
 ## Development
 
-Current contract: Nightcrew **0.59.0**, protocol **1**, schema **58**.
+Current contract: Nightcrew **1.0.0**, protocol **1**, schema **60**.
+
+Version 1.0 requires executable tools and eval overrides to return
+`{content, attachments?}`. Put text or serialized JSON in `content` and optional
+PNG/JPEG images in `attachments`. Update existing producers before upgrading.
+There is no output-format selector or bare-JSON fallback.
 
 Run `npm run lint`, `npm test`, and `npm run test:package`. Real-model tests
 require explicit opt-in. See the

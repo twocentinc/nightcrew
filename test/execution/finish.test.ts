@@ -1,4 +1,4 @@
-import { settings, agentDraft } from "./fixtures.ts";
+import { settings, agentDraft } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
@@ -6,23 +6,23 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import type { ToolExecution } from "../dist/engine/execution/tools.js";
-import { manage as rawmanage } from "../dist/utils/commands/management.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import type { ToolExecution } from "../../dist/engine/execution/tools.js";
+import { manage as rawmanage } from "../../dist/utils/commands/management.js";
 const manage: (...args: Parameters<typeof rawmanage>) => Promise<any> =
   rawmanage;
 import {
   operations,
   callOperation as rawcallOperation,
-} from "../dist/utils/commands/operations.js";
+} from "../../dist/utils/commands/operations.js";
 const callOperation: (
   ...args: Parameters<typeof rawcallOperation>
 ) => Promise<any> = rawcallOperation;
-import { runOutcome, loopProblem } from "../dist/engine/supervision.js";
-import { validateSummaryEvidence } from "../dist/engine/compaction/evidence.js";
-import { compactionInstructions } from "../dist/engine/compaction/format.js";
+import { runOutcome, loopProblem } from "../../dist/engine/supervision.js";
+import { validateSummaryEvidence } from "../../dist/engine/compaction/evidence.js";
+import { compactionInstructions } from "../../dist/engine/compaction/format.js";
 const input = () => ({
   messageID: randomUUID(),
   content: "perform the task",
@@ -233,7 +233,7 @@ test("mixed finish batch executes neither finish nor sibling", async (t) => {
   let invoked = 0;
   f.service["toolStep"]["invokeTool"] = async () => {
     invoked++;
-    return { ok: true };
+    return { content: JSON.stringify({ok:true}), attachments: [] };
   };
   const r = await f.submit();
   assert.equal(r.state, "invalidOutput");
@@ -264,7 +264,7 @@ test("finish remains available after the ordinary tool budget", async (t) => {
   let invoked = 0;
   f.service["toolStep"]["invokeTool"] = async () => {
     invoked++;
-    return { ok: true };
+    return { content: JSON.stringify({ok:true}), attachments: [] };
   };
   const r = await f.submit();
   assert.equal(r.state, "completed");
@@ -308,7 +308,7 @@ test("duplicate finish keys retain the rejection evidence without requesting rep
 });
 test("structured JSON detects escaped duplicate keys without rejecting siblings or string contents", async () => {
   const { parseOutputJSON, DuplicateJSONKeyError } =
-    await import("../dist/engine/supervision.js");
+    await import("../../dist/engine/supervision.js");
   for (const text of [
     '{"items":[{"title":"a","title":"b"}]}',
     '{"a":1,"\\u0061":2}',

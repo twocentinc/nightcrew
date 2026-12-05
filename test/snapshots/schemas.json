@@ -1777,37 +1777,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema3": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1964,7 +1933,7 @@
                     "anyOf": [
                       {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema1"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -2969,7 +2938,50 @@
                               "type": "object"
                             },
                             "output": {
-                              "$ref": "#/$defs/__schema1"
+                              "additionalProperties": false,
+                              "properties": {
+                                "attachments": {
+                                  "default": [],
+                                  "items": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "dataBase64": {
+                                        "maxLength": 12000000,
+                                        "type": "string"
+                                      },
+                                      "mediaType": {
+                                        "enum": [
+                                          "image/png",
+                                          "image/jpeg"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "maxLength": 255,
+                                        "minLength": 1,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "mediaType",
+                                      "dataBase64"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "maxItems": 16,
+                                  "type": "array"
+                                },
+                                "content": {
+                                  "maxLength": 1048576,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "content",
+                                "attachments"
+                              ],
+                              "type": "object"
                             },
                             "toolID": {
                               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -3699,7 +3711,7 @@
                           "anyOf": [
                             {
                               "additionalProperties": {
-                                "$ref": "#/$defs/__schema2"
+                                "$ref": "#/$defs/__schema1"
                               },
                               "propertyNames": {
                                 "type": "string"
@@ -4288,7 +4300,7 @@
                           },
                           "parameters": {
                             "additionalProperties": {
-                              "$ref": "#/$defs/__schema3"
+                              "$ref": "#/$defs/__schema2"
                             },
                             "propertyNames": {
                               "type": "string"
@@ -7283,37 +7295,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -7590,7 +7571,49 @@
                   "type": "object"
                 },
                 "output": {
-                  "$ref": "#/$defs/__schema1"
+                  "additionalProperties": false,
+                  "properties": {
+                    "attachments": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "dataBase64": {
+                            "maxLength": 12000000,
+                            "type": "string"
+                          },
+                          "mediaType": {
+                            "enum": [
+                              "image/png",
+                              "image/jpeg"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 255,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "mediaType",
+                          "dataBase64"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "content": {
+                      "maxLength": 1048576,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ],
+                  "type": "object"
                 },
                 "toolID": {
                   "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -7644,37 +7667,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
             },
             "propertyNames": {
               "type": "string"
@@ -7973,7 +7965,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -8075,37 +8110,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -8394,7 +8398,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -8469,37 +8516,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
             },
             "propertyNames": {
               "type": "string"
@@ -8796,7 +8812,50 @@
                         "type": "object"
                       },
                       "output": {
-                        "$ref": "#/$defs/__schema1"
+                        "additionalProperties": false,
+                        "properties": {
+                          "attachments": {
+                            "default": [],
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "dataBase64": {
+                                  "maxLength": 12000000,
+                                  "type": "string"
+                                },
+                                "mediaType": {
+                                  "enum": [
+                                    "image/png",
+                                    "image/jpeg"
+                                  ],
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "maxLength": 255,
+                                  "minLength": 1,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "mediaType",
+                                "dataBase64"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 16,
+                            "type": "array"
+                          },
+                          "content": {
+                            "maxLength": 1048576,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "content",
+                          "attachments"
+                        ],
+                        "type": "object"
                       },
                       "toolID": {
                         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -8935,37 +8994,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema2"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema3": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema3"
             },
             "propertyNames": {
               "type": "string"
@@ -9129,7 +9157,7 @@
                     "anyOf": [
                       {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema1"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -10134,7 +10162,50 @@
                               "type": "object"
                             },
                             "output": {
-                              "$ref": "#/$defs/__schema1"
+                              "additionalProperties": false,
+                              "properties": {
+                                "attachments": {
+                                  "default": [],
+                                  "items": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "dataBase64": {
+                                        "maxLength": 12000000,
+                                        "type": "string"
+                                      },
+                                      "mediaType": {
+                                        "enum": [
+                                          "image/png",
+                                          "image/jpeg"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "maxLength": 255,
+                                        "minLength": 1,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "mediaType",
+                                      "dataBase64"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "maxItems": 16,
+                                  "type": "array"
+                                },
+                                "content": {
+                                  "maxLength": 1048576,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "content",
+                                "attachments"
+                              ],
+                              "type": "object"
                             },
                             "toolID": {
                               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -10864,7 +10935,7 @@
                           "anyOf": [
                             {
                               "additionalProperties": {
-                                "$ref": "#/$defs/__schema2"
+                                "$ref": "#/$defs/__schema1"
                               },
                               "propertyNames": {
                                 "type": "string"
@@ -11453,7 +11524,7 @@
                           },
                           "parameters": {
                             "additionalProperties": {
-                              "$ref": "#/$defs/__schema3"
+                              "$ref": "#/$defs/__schema2"
                             },
                             "propertyNames": {
                               "type": "string"
@@ -12041,37 +12112,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12363,7 +12403,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -12446,37 +12529,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12496,7 +12548,50 @@
               "type": "object"
             },
             "output": {
-              "$ref": "#/$defs/__schema1"
+              "additionalProperties": false,
+              "properties": {
+                "attachments": {
+                  "default": [],
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "dataBase64": {
+                        "maxLength": 12000000,
+                        "type": "string"
+                      },
+                      "mediaType": {
+                        "enum": [
+                          "image/png",
+                          "image/jpeg"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "maxLength": 255,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "mediaType",
+                      "dataBase64"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 16,
+                  "type": "array"
+                },
+                "content": {
+                  "maxLength": 1048576,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "attachments"
+              ],
+              "type": "object"
             },
             "toolID": {
               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -12555,37 +12650,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -12601,7 +12665,49 @@
         "type": "object"
       },
       "output": {
-        "$ref": "#/$defs/__schema1"
+        "additionalProperties": false,
+        "properties": {
+          "attachments": {
+            "default": [],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "dataBase64": {
+                  "maxLength": 12000000,
+                  "type": "string"
+                },
+                "mediaType": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "maxLength": 255,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "mediaType",
+                "dataBase64"
+              ],
+              "type": "object"
+            },
+            "maxItems": 16,
+            "type": "array"
+          },
+          "content": {
+            "maxLength": 1048576,
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
       },
       "toolID": {
         "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -12639,37 +12745,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
             },
             "propertyNames": {
               "type": "string"
@@ -12968,7 +13043,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -13169,37 +13287,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13491,7 +13578,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -13583,37 +13713,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13905,7 +14004,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -14242,37 +14384,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -14564,7 +14675,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -14766,37 +14920,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -15088,7 +15211,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -15158,37 +15324,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
             },
             "propertyNames": {
               "type": "string"
@@ -15465,7 +15600,49 @@
                   "type": "object"
                 },
                 "output": {
-                  "$ref": "#/$defs/__schema1"
+                  "additionalProperties": false,
+                  "properties": {
+                    "attachments": {
+                      "default": [],
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "dataBase64": {
+                            "maxLength": 12000000,
+                            "type": "string"
+                          },
+                          "mediaType": {
+                            "enum": [
+                              "image/png",
+                              "image/jpeg"
+                            ],
+                            "type": "string"
+                          },
+                          "name": {
+                            "maxLength": 255,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "mediaType",
+                          "dataBase64"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "content": {
+                      "maxLength": 1048576,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ],
+                  "type": "object"
                 },
                 "toolID": {
                   "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -15515,37 +15692,6 @@
           {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
-      },
-      "__schema1": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema1"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema1"
             },
             "propertyNames": {
               "type": "string"
@@ -15844,7 +15990,50 @@
                       "type": "object"
                     },
                     "output": {
-                      "$ref": "#/$defs/__schema1"
+                      "additionalProperties": false,
+                      "properties": {
+                        "attachments": {
+                          "default": [],
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "dataBase64": {
+                                "maxLength": 12000000,
+                                "type": "string"
+                              },
+                              "mediaType": {
+                                "enum": [
+                                  "image/png",
+                                  "image/jpeg"
+                                ],
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 255,
+                                "minLength": 1,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "mediaType",
+                              "dataBase64"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 16,
+                          "type": "array"
+                        },
+                        "content": {
+                          "maxLength": 1048576,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "content",
+                        "attachments"
+                      ],
+                      "type": "object"
                     },
                     "toolID": {
                       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -19219,37 +19408,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema3": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -19379,7 +19537,7 @@
                 "anyOf": [
                   {
                     "additionalProperties": {
-                      "$ref": "#/$defs/__schema2"
+                      "$ref": "#/$defs/__schema1"
                     },
                     "propertyNames": {
                       "type": "string"
@@ -20384,7 +20542,50 @@
                           "type": "object"
                         },
                         "output": {
-                          "$ref": "#/$defs/__schema1"
+                          "additionalProperties": false,
+                          "properties": {
+                            "attachments": {
+                              "default": [],
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "dataBase64": {
+                                    "maxLength": 12000000,
+                                    "type": "string"
+                                  },
+                                  "mediaType": {
+                                    "enum": [
+                                      "image/png",
+                                      "image/jpeg"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "maxLength": 255,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "mediaType",
+                                  "dataBase64"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 16,
+                              "type": "array"
+                            },
+                            "content": {
+                              "maxLength": 1048576,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "content",
+                            "attachments"
+                          ],
+                          "type": "object"
                         },
                         "toolID": {
                           "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -21114,7 +21315,7 @@
                       "anyOf": [
                         {
                           "additionalProperties": {
-                            "$ref": "#/$defs/__schema2"
+                            "$ref": "#/$defs/__schema1"
                           },
                           "propertyNames": {
                             "type": "string"
@@ -21703,7 +21904,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema3"
+                          "$ref": "#/$defs/__schema2"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -22770,37 +22971,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema3": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -22933,7 +23103,7 @@
                 "anyOf": [
                   {
                     "additionalProperties": {
-                      "$ref": "#/$defs/__schema2"
+                      "$ref": "#/$defs/__schema1"
                     },
                     "propertyNames": {
                       "type": "string"
@@ -23938,7 +24108,50 @@
                           "type": "object"
                         },
                         "output": {
-                          "$ref": "#/$defs/__schema1"
+                          "additionalProperties": false,
+                          "properties": {
+                            "attachments": {
+                              "default": [],
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "dataBase64": {
+                                    "maxLength": 12000000,
+                                    "type": "string"
+                                  },
+                                  "mediaType": {
+                                    "enum": [
+                                      "image/png",
+                                      "image/jpeg"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "maxLength": 255,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "mediaType",
+                                  "dataBase64"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 16,
+                              "type": "array"
+                            },
+                            "content": {
+                              "maxLength": 1048576,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "content",
+                            "attachments"
+                          ],
+                          "type": "object"
                         },
                         "toolID": {
                           "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -24668,7 +24881,7 @@
                       "anyOf": [
                         {
                           "additionalProperties": {
-                            "$ref": "#/$defs/__schema2"
+                            "$ref": "#/$defs/__schema1"
                           },
                           "propertyNames": {
                             "type": "string"
@@ -25257,7 +25470,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema3"
+                          "$ref": "#/$defs/__schema2"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -25992,37 +26205,6 @@
             "type": "object"
           }
         ]
-      },
-      "__schema3": {
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "number"
-          },
-          {
-            "type": "boolean"
-          },
-          {
-            "type": "null"
-          },
-          {
-            "items": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "type": "array"
-          },
-          {
-            "additionalProperties": {
-              "$ref": "#/$defs/__schema3"
-            },
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          }
-        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -26155,7 +26337,7 @@
                 "anyOf": [
                   {
                     "additionalProperties": {
-                      "$ref": "#/$defs/__schema2"
+                      "$ref": "#/$defs/__schema1"
                     },
                     "propertyNames": {
                       "type": "string"
@@ -27160,7 +27342,50 @@
                           "type": "object"
                         },
                         "output": {
-                          "$ref": "#/$defs/__schema1"
+                          "additionalProperties": false,
+                          "properties": {
+                            "attachments": {
+                              "default": [],
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "dataBase64": {
+                                    "maxLength": 12000000,
+                                    "type": "string"
+                                  },
+                                  "mediaType": {
+                                    "enum": [
+                                      "image/png",
+                                      "image/jpeg"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "maxLength": 255,
+                                    "minLength": 1,
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "mediaType",
+                                  "dataBase64"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 16,
+                              "type": "array"
+                            },
+                            "content": {
+                              "maxLength": 1048576,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "content",
+                            "attachments"
+                          ],
+                          "type": "object"
                         },
                         "toolID": {
                           "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
@@ -27890,7 +28115,7 @@
                       "anyOf": [
                         {
                           "additionalProperties": {
-                            "$ref": "#/$defs/__schema2"
+                            "$ref": "#/$defs/__schema1"
                           },
                           "propertyNames": {
                             "type": "string"
@@ -28479,7 +28704,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema3"
+                          "$ref": "#/$defs/__schema2"
                         },
                         "propertyNames": {
                           "type": "string"

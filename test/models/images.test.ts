@@ -1,12 +1,12 @@
-import { validateAttachments, validateImage } from "../dist/engine/media.js";
+import { validateAttachments, validateImage } from "../../dist/engine/media.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { deflateSync } from "node:zlib";
 import {
   attachmentSchema,
   messageSchema,
-} from "../dist/schemas/common.js";
-import { ModelClient } from "../dist/engine/models/client.js";
+} from "../../dist/schemas/common.js";
+import { ModelClient } from "../../dist/engine/models/client.js";
 
 function png(width = 2, height = 2) {
   const chunk = (name: string, bytes: Buffer) => {
@@ -208,8 +208,8 @@ test("images stay binary in chat and use image-aware counting, with no text-toke
 });
 
 test("instant images enforce the full context budget before generation", async () => {
-  const { InstantRunner } = await import("../dist/engine/instant/runner.js");
-  const { runtimeConfig } = await import("./fixtures.ts");
+  const { InstantRunner } = await import("../../dist/engine/instant/runner.js");
+  const { runtimeConfig } = await import("../support/fixtures.ts");
   for (const tokens of [100, 4096]) {
     let generated = false;
     const config = runtimeConfig({ models: [{ modelID: "qwen", kind: "chat", contextTokens: 4096, projectorPath: "/projector" }], scheduler: { instantModelID: "qwen" } });
@@ -231,4 +231,79 @@ test("instant images enforce the full context budget before generation", async (
     assert.equal(generated, tokens === 100);
     assert.equal(c.state, tokens === 100 ? "completed" : "failed");
   }
+});
+
+test("image tool results preserve binary attachments and reject malformed output without leaking base64", async () => {
+  const { toolResult } = await import("../../dist/engine/media.js");
+  const model = {kind: "chat" as const, projectorPath: "/projector"};
+  const valid = {content: "photo metadata", attachments: [attachment]};
+  assert.deepEqual(toolResult(valid, model), valid);
+  for (const output of [
+    {...valid, attachments: [{...attachment, dataBase64: "secret-invalid-base64"}]},
+    {...valid, attachments: [{...attachment, mediaType: "text/plain"}]},
+    {...valid, extra: true},
+    {...valid, attachments: Array(17).fill(attachment)},
+    {content: 42},
+  ]) {
+    const result = toolResult(output, model);
+    assert.equal(result.attachments.length, 0);
+    assert.equal(JSON.parse(result.content).error.code, "invalid_tool_output");
+    assert(!result.content.includes("secret-invalid-base64"));
+  }
+  assert.equal(toolResult(valid, {kind: "chat"}).attachments.length, 0);
+  const failure = {ok: false, error: {message: "not found"}};
+  assert.equal(JSON.parse(toolResult(failure, model).content).error.code, "invalid_tool_output");
+  assert.deepEqual(toolResult({content: JSON.stringify(failure)}), {content: JSON.stringify(failure), attachments: []});
+  const toolMessage = {...message, role: "tool" as const, toolCallID: "photo-call"};
+  messageSchema.parse(toolMessage);
+  validateAttachments([toolMessage], "chat", "/projector");
+  assert.equal(messageSchema.safeParse({...toolMessage, attachments: [{...attachment, mediaType: "audio/wav"}]}).success, false);
+});
+
+test("external image tools survive paired result persistence and model formatting", async (t) => {
+  const {ToolExecution} = await import("../../dist/engine/execution/tools.js");
+  const {executeExternalTool} = await import("../../dist/engine/capabilities/registry.js");
+  const {validateTranscript} = await import("../../dist/schemas/run.js");
+  const {toolDefinitionSchema} = await import("../../dist/schemas/tool.js");
+  const output = {content: "photo metadata", attachments: [attachment]};
+  const definition = toolDefinitionSchema.parse({toolID: "photo", description: "read photo", parameters: {type: "object"}, executablePath: process.execPath, argv: ["-e", `process.stdout.write(JSON.stringify(${JSON.stringify(output)}))`]});
+  assert.deepEqual(await executeExternalTool(definition, {}, new AbortController().signal), output);
+  const assistant = messageSchema.parse({messageID: "00000000-0000-4000-8000-000000000002", role: "assistant", content: "", toolCalls: [{callID: "photo-call", name: "photo", arguments: "{}"}]});
+  const run: any = {agent: {modelID: "qwen", toolIDs: ["photo"], mode: "agentLoop"}, messages: [{...message, attachments: []}, assistant], events: [], pendingInputs: [], skills: []};
+  let saves = 0;
+  const executor = new ToolExecution({
+    registry: {agentToolIDs: () => ["photo"], tools: new Map([["photo", definition]]), runTools: () => [definition]},
+    context: {atStorageLimit: () => false},
+    storage: {home: "/tmp", store: {config: {models: [{modelID: "qwen", kind: "chat", projectorPath: "/projector"}]}}, exclusive: async (fn: () => unknown) => fn()} as any,
+    records: {event: (r: any, type: string, data: any) => {r.events.push({sequence: r.events.length + 1, type, data});}, save: async (r: any) => {validateTranscript(r); saves++;}} as any,
+  });
+  await executor.resumeTools(run, run.messages, assistant, false, new AbortController());
+  assert.equal(saves, 2);
+  const result = messageSchema.parse(JSON.parse(JSON.stringify(run.messages.at(-1))));
+  assert.equal(result.role, "tool");
+  assert.equal(result.toolCallID, "photo-call");
+  assert.deepEqual(result.attachments, [attachment]);
+  assert.equal(result.content, "photo metadata");
+  const f = fixture();
+  t.mock.method(globalThis, "fetch", async (_url: string, options: RequestInit) => {
+    const body = JSON.parse(String(options.body));
+    assert.equal(body.messages.at(-1).tool_call_id, "photo-call");
+    assert.equal(body.messages.at(-1).content[2].image_url.url, `data:image/png;base64,${attachment.dataBase64}`);
+    return Response.json({input_tokens: 500});
+  });
+  assert.equal(await f.client.countTokens({...f.input, messages: run.messages}, new AbortController().signal), 500);
+  assert.equal(toolDefinitionSchema.safeParse({...definition, outputFormat: "image"}).success, false);
+});
+
+test("all tools require envelopes and enforce bounded output", async () => {
+  const {executeExternalTool} = await import("../../dist/engine/capabilities/registry.js");
+  const {toolDefinitionSchema} = await import("../../dist/schemas/tool.js");
+  const tool = toolDefinitionSchema.parse({toolID: "large", description: "fixture", parameters: {type: "object"}, executablePath: process.execPath, argv: ["-e", 'process.stdout.write(JSON.stringify({content:"x".repeat(1100000),attachments:[]}))']});
+  await assert.rejects(executeExternalTool(tool, {}, new AbortController().signal), /envelope/);
+  tool.argv = ["-e", 'process.stdout.write(JSON.stringify({content:"x".repeat(1000000)}))'];
+  assert.equal((await executeExternalTool(tool, {}, new AbortController().signal)).content.length, 1000000);
+  tool.argv = ["-e", 'process.stdout.write(JSON.stringify({value:42}))'];
+  await assert.rejects(executeExternalTool(tool, {}, new AbortController().signal), /envelope/);
+  tool.argv = ["-e", 'process.stdout.write("x".repeat(13*1024*1024))'];
+  await assert.rejects(executeExternalTool(tool, {}, new AbortController().signal), /output limit/);
 });

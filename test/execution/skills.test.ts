@@ -10,13 +10,13 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import {skillSchema} from "../dist/schemas/agent.js";
+import {skillSchema} from "../../dist/schemas/agent.js";
 import {
   writeSkillFolder,
   readSkillFiles,
   loadSkillContent,
-} from "../dist/engine/capabilities/skills.js";
-import { loadRegistry } from "../dist/engine/capabilities/registry.js";
+} from "../../dist/engine/capabilities/skills.js";
+import { loadRegistry } from "../../dist/engine/capabilities/registry.js";
 
 test("skill folders round-trip text/binary resources, preserve unrelated files, and reject traversal", async (t) => {
   const home = await mkdtemp(path.join(tmpdir(), "nightcrew-skills-"));
@@ -131,7 +131,7 @@ test("skill folders enforce aggregate size and preserve existing folder on rejec
 });
 
 test("model tool boundary returns bounded errors without replaying failures or swallowing cancellation", async () => {
-  const { executeModelTool } = await import("../dist/engine/capabilities/registry.js");
+  const { executeModelTool } = await import("../../dist/engine/capabilities/registry.js");
   const definition = {
     toolID: "test",
     description: "test",
@@ -146,15 +146,15 @@ test("model tool boundary returns bounded errors without replaying failures or s
   };
   const signal = new AbortController().signal;
   assert.equal(
-    (await executeModelTool(undefined, "{}", signal)).error.code,
+    JSON.parse((await executeModelTool(undefined, "{}", signal)).content).error.code,
     "tool_unavailable",
   );
   assert.equal(
-    (await executeModelTool(definition, "{", signal)).error.outcome,
+    JSON.parse((await executeModelTool(definition, "{", signal)).content).error.outcome,
     "not_started",
   );
   assert.equal(
-    (await executeModelTool(definition, '{"extra":true}', signal)).error.code,
+    JSON.parse((await executeModelTool(definition, '{"extra":true}', signal)).content).error.code,
     "invalid_tool_arguments",
   );
   const invalidAction = await executeModelTool(
@@ -171,14 +171,14 @@ test("model tool boundary returns bounded errors without replaying failures or s
     '{"action":"help"}',
     signal,
   );
-  assert.match(invalidAction.error.message, /tables/);
-  assert.match(invalidAction.error.message, /schema/);
-  assert.match(invalidAction.error.message, /action/);
+  assert.match(JSON.parse(invalidAction.content).error.message, /tables/);
+  assert.match(JSON.parse(invalidAction.content).error.message, /schema/);
+  assert.match(JSON.parse(invalidAction.content).error.message, /action/);
   for (const [argv, timeoutMs, code] of [
     [["-e", "process.exit(2)"], 1000, "tool_execution_failed"],
     [["-e", "console.log('not json')"], 1000, "invalid_tool_output"],
     [
-      ["-e", "process.stdout.write('x'.repeat(1048577))"],
+      ["-e", "process.stdout.write('x'.repeat(13*1024*1024))"],
       1000,
       "tool_output_limit",
     ],
@@ -189,9 +189,9 @@ test("model tool boundary returns bounded errors without replaying failures or s
       "{}",
       signal,
     );
-    assert.equal(output.ok, false);
-    assert.equal(output.error.code, code);
-    assert.equal(output.error.outcome, "unknown");
+    assert.equal(JSON.parse(output.content).ok, false);
+    assert.equal(JSON.parse(output.content).error.code, code);
+    assert.equal(JSON.parse(output.content).error.outcome, "unknown");
   }
   const controller = new AbortController();
   const pending = executeModelTool(

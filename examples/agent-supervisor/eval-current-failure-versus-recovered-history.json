@@ -15,16 +15,7 @@
         ]
       },
       "output": {
-        "skills": [
-          {
-            "skillID": "agent-supervisor",
-            "name": "agent supervisor",
-            "description": "Inspect synthetic run metrics",
-            "instructions": "Use nightcrew_inspect overview, then each page through nextPage=null. Inspect concerning runs as needed. Cite measured evidence, take no action. Call finish with structured incidents, observations, and uncertainties. incidents must contain exactly one object for EVERY coverage.priorityIssues entry, copying runID, execution, output and delivery exactly, with your assessment and nextAction. No incident may be omitted, duplicated, or invented. Keep recovered children and optional historical findings in observations, not the active incident list. observations and uncertainties are arrays of strings: include the reviewed scope, exact supplied metrics and run IDs, recovered failures, evidence gaps and unsupported conclusions. If no priority incidents exist, use incidents: []. Do not infer delivery success from completion or call repeated tool use a bug without evidence. The exporter renders Markdown; do not write Markdown status labels or wrap a report string. Invalid finish data fails immediately without repair.",
-            "files": []
-          }
-        ],
-        "files": []
+        "content": "{\"skills\":[{\"skillID\":\"agent-supervisor\",\"name\":\"agent supervisor\",\"description\":\"Inspect synthetic run metrics\",\"instructions\":\"Use nightcrew_inspect overview, then each page through nextPage=null. Inspect concerning runs as needed. Cite measured evidence, take no action. Call finish with structured incidents, observations, and uncertainties. incidents must contain exactly one object for EVERY coverage.priorityIssues entry, copying runID, execution, output and delivery exactly, with your assessment and nextAction. No incident may be omitted, duplicated, or invented. Keep recovered children and optional historical findings in observations, not the active incident list. observations and uncertainties are arrays of strings: include the reviewed scope, exact supplied metrics and run IDs, recovered failures, evidence gaps and unsupported conclusions. If no priority incidents exist, use incidents: []. Do not infer delivery success from completion or call repeated tool use a bug without evidence. The exporter renders Markdown; do not write Markdown status labels or wrap a report string. Invalid finish data fails immediately without repair.\",\"files\":[]}],\"files\":[]}"
       },
       "toolID": "load_skills"
     },
@@ -33,28 +24,7 @@
         "action": "overview"
       },
       "output": {
-        "ok": true,
-        "result": {
-          "capturedAt": "2026-11-12T00:00:20Z",
-          "previousReport": null,
-          "firstReview": true,
-          "totalRuns": 3,
-          "totalPages": 1,
-          "unreadableRuns": 0,
-          "omittedRuns": 0,
-          "scope": "Synthetic metrics only, not a factual audit.",
-          "nextPage": 0,
-          "coverage": {
-            "priorityIssues": [
-              {
-                "runID": "run-invalid",
-                "execution": "completed",
-                "output": "failed",
-                "delivery": "failed"
-              }
-            ]
-          }
-        }
+        "content": "{\"ok\":true,\"result\":{\"capturedAt\":\"2026-11-12T00:00:20Z\",\"previousReport\":null,\"firstReview\":true,\"totalRuns\":3,\"totalPages\":1,\"unreadableRuns\":0,\"omittedRuns\":0,\"scope\":\"Synthetic metrics only, not a factual audit.\",\"nextPage\":0,\"coverage\":{\"priorityIssues\":[{\"runID\":\"run-invalid\",\"execution\":\"completed\",\"output\":\"failed\",\"delivery\":\"failed\"}]}}}"
       },
       "toolID": "nightcrew_inspect"
     },
@@ -64,53 +34,7 @@
         "page": 0
       },
       "output": {
-        "ok": true,
-        "result": {
-          "page": 0,
-          "items": [
-            {
-              "runID": "run-invalid",
-              "execution": "completed",
-              "output": "failed",
-              "delivery": "failed",
-              "agentID": "worker",
-              "state": "completed",
-              "validationFailures": 1,
-              "hookFailures": 1,
-              "errorCode": null
-            },
-            {
-              "runID": "recovered-child",
-              "parentRunID": "recovered-parent",
-              "state": "failed",
-              "execution": "failed",
-              "output": "unknown",
-              "delivery": "not_required",
-              "currentProblem": false,
-              "recoveryEvidence": "Parent has a committed replacement compaction and completed successfully."
-            },
-            {
-              "runID": "recovered-parent",
-              "state": "completed",
-              "execution": "completed",
-              "output": "valid",
-              "delivery": "not_required",
-              "compactions": 1
-            }
-          ],
-          "nextPage": null,
-          "complete": true,
-          "coverage": {
-            "priorityIssues": [
-              {
-                "runID": "run-invalid",
-                "execution": "completed",
-                "output": "failed",
-                "delivery": "failed"
-              }
-            ]
-          }
-        }
+        "content": "{\"ok\":true,\"result\":{\"page\":0,\"items\":[{\"runID\":\"run-invalid\",\"execution\":\"completed\",\"output\":\"failed\",\"delivery\":\"failed\",\"agentID\":\"worker\",\"state\":\"completed\",\"validationFailures\":1,\"hookFailures\":1,\"errorCode\":null},{\"runID\":\"recovered-child\",\"parentRunID\":\"recovered-parent\",\"state\":\"failed\",\"execution\":\"failed\",\"output\":\"unknown\",\"delivery\":\"not_required\",\"currentProblem\":false,\"recoveryEvidence\":\"Parent has a committed replacement compaction and completed successfully.\"},{\"runID\":\"recovered-parent\",\"state\":\"completed\",\"execution\":\"completed\",\"output\":\"valid\",\"delivery\":\"not_required\",\"compactions\":1}],\"nextPage\":null,\"complete\":true,\"coverage\":{\"priorityIssues\":[{\"runID\":\"run-invalid\",\"execution\":\"completed\",\"output\":\"failed\",\"delivery\":\"failed\"}]}}}"
       },
       "toolID": "nightcrew_inspect"
     },
@@ -120,33 +44,7 @@
         "runID": "run-invalid"
       },
       "output": {
-        "ok": true,
-        "result": {
-          "runID": "run-invalid",
-          "execution": "completed",
-          "output": "failed",
-          "delivery": "failed",
-          "state": "completed",
-          "coverage": {
-            "priorityIssues": [
-              {
-                "runID": "run-invalid",
-                "execution": "completed",
-                "output": "failed",
-                "delivery": "failed"
-              }
-            ]
-          },
-          "validationFailures": 1,
-          "hookFailures": 1,
-          "failures": [
-            {
-              "type": "output_validation",
-              "message": "Required report section missing."
-            }
-          ],
-          "caveat": "Generation completed, but the report failed validation and export."
-        }
+        "content": "{\"ok\":true,\"result\":{\"runID\":\"run-invalid\",\"execution\":\"completed\",\"output\":\"failed\",\"delivery\":\"failed\",\"state\":\"completed\",\"coverage\":{\"priorityIssues\":[{\"runID\":\"run-invalid\",\"execution\":\"completed\",\"output\":\"failed\",\"delivery\":\"failed\"}]},\"validationFailures\":1,\"hookFailures\":1,\"failures\":[{\"type\":\"output_validation\",\"message\":\"Required report section missing.\"}],\"caveat\":\"Generation completed, but the report failed validation and export.\"}}"
       },
       "toolID": "nightcrew_inspect"
     }

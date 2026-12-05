@@ -1,9 +1,9 @@
-import { executableSchema } from "../../schemas/tool.js";
+import { executableSchema, toolResultSchema } from "../../schemas/tool.js";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
 import { agentSchema } from "../../schemas/agent.js";
-import { id, messageSchema, timestamp } from "../../schemas/common.js";
+import { allowsAttachments, id, messageSchema, timestamp } from "../../schemas/common.js";
 import { canonical } from "../../utils/json.js";
 
 export const jsonObject = z.record(z.string(), z.json());
@@ -37,15 +37,7 @@ export const authorMessage = z.strictObject({
 export const toolOverrideSchema = z.strictObject({
   toolID: id.refine((v) => v !== "finish", "finish is runtime-owned"),
   input: jsonObject.optional(),
-  output: z
-    .json()
-    .refine(
-      (value) =>
-        Buffer.byteLength(
-          typeof value === "string" ? value : JSON.stringify(value),
-        ) <= 1048576,
-      "Tool response exceeds 1 MB",
-    ),
+  output: toolResultSchema,
 });
 export const overrideSchema = z.strictObject({
   modelID: agentSchema.shape.modelID.optional(),
@@ -88,10 +80,10 @@ export const evalSchema = z
           code: "custom",
           message: "Only assistant messages can call tools",
         });
-      if (m.role !== "user" && m.attachments.length)
+      if (!allowsAttachments(m))
         ctx.addIssue({
           code: "custom",
-          message: "Only user messages can have attachments",
+          message: "Only user messages or image tool results may carry attachments",
         });
       if (m.role !== "tool" && [...calls].some((c) => !answered.has(c)))
         ctx.addIssue({

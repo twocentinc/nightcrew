@@ -7,18 +7,18 @@ import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
-import { runProjectionSchema, decodeRun } from "../dist/schemas/run.js";
+import { runProjectionSchema, decodeRun } from "../../dist/schemas/run.js";
 import {
   RunDocuments,
   projectDocument,
   recordDocument,
-} from "../dist/storage/runDocument.js";
-import { convertLegacyRun, migrateHome } from "../dist/storage/migrate.js";
-import { Storage } from "../dist/storage/store.js";
-import { RunRecords } from "../dist/storage/records.js";
-import { ToolExecution } from "../dist/engine/execution/tools.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { settings } from "./fixtures.ts";
+} from "../../dist/storage/runDocument.js";
+import { convertLegacyRun, migrateHome } from "../../dist/storage/migrate.js";
+import { Storage } from "../../dist/storage/store.js";
+import { RunRecords } from "../../dist/storage/records.js";
+import { ToolExecution } from "../../dist/engine/execution/tools.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { settings } from "../support/fixtures.ts";
 const at = "2026-11-25T00:00:00.000Z";
 function sample() {
   const turnID = randomUUID(),
@@ -194,7 +194,7 @@ for (const committed of [false, true])
     await store.initialize();
     await store.write(decodeRun(record), true);
     await store.close();
-    const base = new URL("../dist/", import.meta.url).href;
+    const base = new URL("../../dist/", import.meta.url).href;
     const script = path.join(home, "child.js");
     await writeFile(
       script,
@@ -206,9 +206,9 @@ for (const committed of [false, true])
     setInterval(()=>{},1000);
     const home=${JSON.stringify(home)},storage=new Storage(home);await storage.initialize();
     const records=new RunRecords({storage}),run=await storage.read(${JSON.stringify(record.runID)});
-    const tools=new ToolExecution({storage,records,registry:{},context:{atStorageLimit:()=>false}});
+    const tools=new ToolExecution({storage,records,registry:{runTools:()=>[]},context:{atStorageLimit:()=>false}});
     tools.invokeTool=async()=>{await appendFile(home+'/calls','call\\n');
-      ${committed ? "return {ok:true};" : "await writeFile(home+'/ready','');await new Promise(()=>{});"}
+      ${committed ? "return {content:JSON.stringify({ok:true}),attachments:[]};" : "await writeFile(home+'/ready','');await new Promise(()=>{});"}
     };
     await tools.resumeTools(run,run.messages,run.messages.at(-1),false,new AbortController());
     await writeFile(home+'/ready','');setInterval(()=>{},1000);
@@ -289,7 +289,7 @@ test("killed delivery remains unknown and is not dispatched again", async (t) =>
   await storage.initialize();
   await storage.write(decodeRun(record), true);
   await storage.close();
-  const base = new URL("../dist/", import.meta.url).href;
+  const base = new URL("../../dist/", import.meta.url).href;
   const script = path.join(home, "child.js");
   await writeFile(
     script,
@@ -331,7 +331,7 @@ test("killed delivery remains unknown and is not dispatched again", async (t) =>
     await records.recoverInterrupted();
     const run = await restarted.read(record.runID);
     assert.equal(run.hookReceipts[0]!.status, "unknown");
-    const { Hooks } = await import("../dist/engine/hooks.js");
+    const { Hooks } = await import("../../dist/engine/hooks.js");
     const hooks = new Hooks({
       storage: restarted,
       records,
@@ -354,7 +354,7 @@ test("flat lifecycle events preserve public cursors across saves and format-4 mi
   const document = recordDocument(record);
   assert.equal(document.version, 10);
   assert.equal("inFlight" in document, false);
-  const { isLifecycleEvent } = await import("../dist/storage/runEvents.js");
+  const { isLifecycleEvent } = await import("../../dist/storage/runEvents.js");
   assert.deepEqual(
     document.events.filter(isLifecycleEvent).map((e) => e.eventID),
     record.events.map((e) => e.eventID),
@@ -380,7 +380,7 @@ test("flat lifecycle events preserve public cursors across saves and format-4 mi
         : event,
     ),
   };
-  const { convertDocument } = await import("../dist/storage/migrate.js");
+  const { convertDocument } = await import("../../dist/storage/migrate.js");
   assert.deepEqual(convertDocument(legacy), record);
   const { mkdir } = await import("node:fs/promises");
   const directory = path.join(home, "runs", record.runID);
@@ -412,7 +412,7 @@ test("flat lifecycle events preserve public cursors across saves and format-4 mi
 });
 
 test("stored event payloads reject unknown types and malformed values", async () => {
-  const { runDocumentSchema } = await import("../dist/storage/runDocument.js");
+  const { runDocumentSchema } = await import("../../dist/storage/runDocument.js");
   const document = recordDocument(sample());
   for (const event of [
     { type: "invented", data: {} },
@@ -433,7 +433,7 @@ test("format-5 migration moves model capacities and agent priority without losin
   const home = await fixture(t),
     record = sample();
   const { mkdir } = await import("node:fs/promises");
-  const { fingerprint } = await import("../dist/utils/json.js");
+  const { fingerprint } = await import("../../dist/utils/json.js");
   const rawConfig = JSON.parse(
     await readFile(path.join(home, "config.json"), "utf8"),
   );
@@ -522,8 +522,8 @@ test("format-6 collection keys migrate to record identities and cannot be writte
   legacy.version = 6;
   const event = legacy.events.find((e: any) => e.type === "capabilitiesRefreshed");
   event.data.key = at;
-  const { convertDocument } = await import("../dist/storage/migrate.js");
-  const { runDocumentSchema } = await import("../dist/storage/runDocument.js");
+  const { convertDocument } = await import("../../dist/storage/migrate.js");
+  const { runDocumentSchema } = await import("../../dist/storage/runDocument.js");
   assert.deepEqual(convertDocument(legacy), record);
   assert.equal(runDocumentSchema.safeParse({ ...legacy, version: 10 }).success, false);
   event.data.key = "wrong";
@@ -544,7 +544,7 @@ test("format-6 collection keys migrate to record identities and cannot be writte
 test("format-7 migration upgrades configuration snapshots and eval definitions without replay", async (t) => {
   const home = await fixture(t), record = sample();
   const { mkdir } = await import("node:fs/promises");
-  const { fingerprint } = await import("../dist/utils/json.js");
+  const { fingerprint } = await import("../../dist/utils/json.js");
   const schema = { type: "object", properties: { answer: { type: "string" } }, required: ["answer"] };
   const oldAgent: any = structuredClone(record.agent);
   oldAgent.mode = "agent-loop";
@@ -580,7 +580,7 @@ test("format-7 migration upgrades configuration snapshots and eval definitions w
   assert.equal(restored.agent.mode, "agentLoop");
   assert.equal("outputValidation" in restored.agent, false);
   const evalRecord = JSON.parse(await readFile(path.join(home, "evals", "test.json"), "utf8"));
-  assert.deepEqual(evalRecord.definition.tools, [{toolID: "read", output: {tool: "unchanged data"}}]);
+  assert.deepEqual(evalRecord.definition.tools, [{toolID: "read", output: {content: JSON.stringify({tool: "unchanged data"}), attachments: []}}]);
   assert.deepEqual(evalRecord.definition.overrides, {sampling: {temperature: 0.2}});
   assert.equal(await readFile(path.join(migrated.backup, "originals", record.runID, "state.json"), "utf8"), bytes);
   assert.equal((await migrateHome(home)).runs, 0);
@@ -589,7 +589,7 @@ test("format-7 migration upgrades configuration snapshots and eval definitions w
 test("format-8 migration removes executable validators but preserves historical validation evidence", async (t) => {
   const home = await fixture(t), record = sample();
   const {mkdir} = await import("node:fs/promises");
-  const {fingerprint} = await import("../dist/utils/json.js");
+  const {fingerprint} = await import("../../dist/utils/json.js");
   record.validations.push({turnID: record.turnID, messageID: record.messages[1]!.messageID, status: "passed", reason: "Historical custom check", at});
   const old: any = recordDocument(record);
   old.version = 8;

@@ -82,7 +82,10 @@ are trusted executables: snapshot identity, bound execution and retain uncertain
 without replay. Schema grading precedes executable grading. Keep example fixtures and
 TypeScript graders beside their agents, and generic engine/CLI tests under `test/`.
 `src/engine/media.ts` owns attachment classification, content validation, and text-only
-compaction descriptions. It consumes schema types without importing model backends.
+compaction descriptions, and tool result validation. All executable tools return
+`{content, attachments?}` with text content and optional PNG/JPEG attachments.
+There is no output format selector or automatic conversion of arbitrary JSON results.
+It consumes schema types without importing model backends.
 `src/engine/models/runtime.ts` coordinates model admission and residency.
 `server.ts` owns llama.cpp process lifecycle; `client.ts` owns generation and
 tokenization; `stream.ts` decodes streamed responses; `cache.ts` owns slot
@@ -143,10 +146,14 @@ via `npm run contracts:update`. Run `npm test` and `npm run test:package` for
 CLI release milestones. Do not represent adapter support as verified model
 behavior without an actual model-specific check.
 
+Tests are grouped by area under `test/cli`, `test/contracts`, `test/execution`,
+`test/models`, `test/scheduling`, `test/server`, and `test/storage`. Shared helpers
+live under `test/support`; immutable contract snapshots stay under `test/snapshots`.
+The default npm test command explicitly selects the ordinary test groups.
 Real-model tests live under `test/live/`, outside the default suite. Do not run
 them without explicit authorization for inference.
 
-The public contract is frozen at schema 58; follow
+The public contract is frozen at schema 60; follow
 [the compatibility policy](https://oss.twocents.com/docs/nightcrew/compatibility/).
 Do not remove or rename public commands, tighten accepted inputs, or change
 execution semantics without explicitly reopening the freeze. Schema increments
@@ -178,9 +185,9 @@ Repository-owned executable source, scripts, tests, and example helpers must use
 TypeScript (`.ts`), never `.mjs`. Run standalone TypeScript with Node's
 `--experimental-strip-types` flag on the minimum supported Node version.
 Dependencies, generated `dist/`, and historical Git contents are outside this rule.
-`test/contracts.test.ts` enforces the source-file ban and verifies immutable
-contract snapshots; `test/contracts.ts --update` remains the explicit updater.
-`test/package.test.ts` is opt-in through `npm run test:package`; ordinary tests
+`test/contracts/contracts.test.ts` enforces the source-file ban and verifies immutable
+contract snapshots; `test/contracts/generate.ts --update` remains the explicit updater.
+`test/cli/package.test.ts` is opt-in through `npm run test:package`; ordinary tests
 must not perform package installation. Keep strict type checks for tests and
 scripts in `tsconfig.tests.json`, alongside the core source check.
 

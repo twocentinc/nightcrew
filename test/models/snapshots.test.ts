@@ -1,12 +1,12 @@
-import { executionSlots } from "../dist/engine/scheduling/policy.js";
-import { runtimeConfig } from "./fixtures.ts";
+import { executionSlots } from "../../dist/engine/scheduling/policy.js";
+import { runtimeConfig } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, writeFile, readFile, chmod, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { LlamaRuntime } from "../dist/engine/models/runtime.js";
-import { modelSchema } from "../dist/schemas/model.js";
+import { LlamaRuntime } from "../../dist/engine/models/runtime.js";
+import { modelSchema } from "../../dist/schemas/model.js";
 
 test("slot snapshots survive model switches, use the selected home, and reject stale settings", async (t) => {
   const home = await mkdtemp(path.join(tmpdir(), "nightcrew-slots-"));
@@ -191,7 +191,7 @@ test("named KV contexts move between concurrent live slots and respect the disk 
   const previous = process.env.PATH;
   process.env.PATH = home + path.delimiter + previous;
   const { schedulerSchema } =
-    await import("../dist/engine/scheduling/policy.js");
+    await import("../../dist/engine/scheduling/policy.js");
   const config = {
     scheduler: schedulerSchema.parse({ snapshotBudgetMB: 1, maxConcurrent: 2 }),
     models: [

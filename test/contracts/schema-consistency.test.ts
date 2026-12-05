@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { z } from "zod";
-import { executableSchema, toolDefinitionSchema } from "../dist/schemas/tool.js";
-import { hookSchema } from "../dist/schemas/hook.js";
-import { agentDraftSchema } from "../dist/schemas/agent.js";
-import { chatInputSchema } from "../dist/schemas/common.js";
-import { schedulerSchema } from "../dist/engine/scheduling/policy.js";
-import { compactionSchema, structuredSummarySchema, structuredSummaryJSONSchema } from "../dist/engine/compaction/format.js";
-import { graderExecSchema } from "../dist/engine/evals/format.js";
-import { upgradeContract, upgradeDefinition } from "../dist/storage/schemaMigration.js";
-import { executionRecord, workingExecution } from "../dist/schemas/execution.js";
+import { executableSchema, toolDefinitionSchema } from "../../dist/schemas/tool.js";
+import { hookSchema } from "../../dist/schemas/hook.js";
+import { agentDraftSchema } from "../../dist/schemas/agent.js";
+import { chatInputSchema } from "../../dist/schemas/common.js";
+import { schedulerSchema } from "../../dist/engine/scheduling/policy.js";
+import { compactionSchema, structuredSummarySchema, structuredSummaryJSONSchema } from "../../dist/engine/compaction/format.js";
+import { graderExecSchema } from "../../dist/engine/evals/format.js";
+import { upgradeContract, upgradeDefinition } from "../../dist/storage/schemaMigration.js";
+import { executionRecord, workingExecution } from "../../dist/schemas/execution.js";
 
 const exec = { executablePath: "/usr/bin/true", argv: ["a b", "%literal%"], timeoutMs: 1234 };
 test("all executable handlers accept the same command fields and reject arguments aliases", () => {
@@ -49,7 +49,7 @@ test("schema migration consolidates output constraints without weakening either 
   assert.equal("outputValidation" in next, false);
   assert.equal(agentDraftSchema.safeParse({ ...next, outputValidation: old.outputValidation }).success, false);
   const def = upgradeDefinition({ evalID: "e", agentID: "test", overrides: { temperature: 0.1 }, tools: [{tool: "read", output: {tool: "leave this data alone"}}] });
-  assert.deepEqual(def.tools, [{ toolID: "read", output: {tool: "leave this data alone"} }]);
+  assert.deepEqual(def.tools, [{ toolID: "read", output: {content: JSON.stringify({tool: "leave this data alone"}), attachments: []} }]);
   assert.deepEqual(def.overrides, { sampling: { temperature: 0.1 } });
 });
 test("invalidOutput preserves diagnostics through execution serialization", () => {
@@ -64,7 +64,7 @@ test("generated compaction JSON Schema enforces the canonical summary structure"
 });
 
 test("historical completed output is not reported as awaiting a check that will never run", async () => {
-  const {runOutcome} = await import("../dist/engine/supervision.js");
+  const {runOutcome} = await import("../../dist/engine/supervision.js");
   const run = {state: "completed", turnID: "turn", validations: [], hookReceipts: [], events: [],
     agent: {finishSchema: {type: "object"}, finishValidator: null}, deliveryExpected: false} as unknown as Parameters<typeof runOutcome>[0];
   assert.equal(runOutcome(run).output, "notChecked");
@@ -74,13 +74,13 @@ test("historical completed output is not reported as awaiting a check that will 
 test("bundled authoring requests use current agent fields", async () => {
   const {readFile} = await import("node:fs/promises");
   for (const folder of ["hello-world", "granite-transcription", "summarizer", "agent-supervisor"]) {
-    const request = JSON.parse(await readFile(new URL(`../examples/${folder}/agent.json`, import.meta.url), "utf8"));
+    const request = JSON.parse(await readFile(new URL(`../../examples/${folder}/agent.json`, import.meta.url), "utf8"));
     assert.equal(agentDraftSchema.safeParse(request.agent).success, true, folder);
   }
 });
 
 test("concise message input defaults empty fields and enforces message roles", async () => {
-  const {messageSchema, userMessageSchema} = await import("../dist/schemas/common.js");
+  const {messageSchema, userMessageSchema} = await import("../../dist/schemas/common.js");
   const messageID = "00000000-0000-4000-8000-000000000001";
   for (const role of ["user", "assistant", "system"] as const) {
     assert.deepEqual(messageSchema.parse({messageID, role, content: "hello"}), {
@@ -96,7 +96,7 @@ test("concise message input defaults empty fields and enforces message roles", a
 });
 
 test("partial capability updates have no implicit defaults and reject retired requests", async () => {
-  const {operationInputs} = await import("../dist/utils/commands/inputs.js");
+  const {operationInputs} = await import("../../dist/utils/commands/inputs.js");
   for(const command of ["tools update", "skills update"] as const) {
     const request = {changes:{description:"new"}};
     assert.deepEqual(operationInputs[command].parse(request),request);

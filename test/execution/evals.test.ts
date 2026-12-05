@@ -6,14 +6,14 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
-import { settings, agentDraft } from "./fixtures.ts";
-import { evalSchema } from "../dist/engine/evals/format.js";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import { callOperation as rawOperation } from "../dist/utils/commands/operations.js";
-import { gradeRun, snapshotGrader } from "../dist/engine/evals/results.js";
-import { EvalStore } from "../dist/storage/evals.js";
+import { settings, agentDraft } from "../support/fixtures.ts";
+import { evalSchema } from "../../dist/engine/evals/format.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import { callOperation as rawOperation } from "../../dist/utils/commands/operations.js";
+import { gradeRun, snapshotGrader } from "../../dist/engine/evals/results.js";
+import { EvalStore } from "../../dist/storage/evals.js";
 const operation: (...args: Parameters<typeof rawOperation>) => Promise<any> =
   rawOperation;
 const finishSchema = {
@@ -181,8 +181,8 @@ test("eval uses ordinary background execution, real finish validation, exact/def
   const r = await f.submit({
     ...seed(),
     tools: [
-      { toolID: "inspect", output: "default result" },
-      { toolID: "inspect", input: { page: 1 }, output: { value: 41 } },
+      { toolID: "inspect", output: {content: "default result"} },
+      { toolID: "inspect", input: { page: 1 }, output: {content: JSON.stringify({ value: 41 })} },
     ],
     grader: {
       schema: { ...finishSchema, properties: { answer: { const: "correct" } } },
@@ -258,7 +258,7 @@ test("unmatched and invalid tool calls are nonfatal mocked errors and never exec
   );
   const r = await f.submit({
     ...seed(),
-    tools: [{ toolID: "inspect", input: { page: 1 }, output: "unused" }],
+    tools: [{ toolID: "inspect", input: { page: 1 }, output: {content: "unused"} }],
   });
   assert.equal(r.evaluation!.grade.status, "ungraded");
   assert.equal(r.state, "completed");
@@ -287,7 +287,7 @@ test("seeded transcript continues instead of completing; unfinished tools resume
   const def = {
     ...seed(),
     messages,
-    tools: [{ toolID: "inspect", output: "seed tool result" }],
+    tools: [{ toolID: "inspect", output: {content: "seed tool result"} }],
   };
   const first = await f.submit(def),
     second = await f.submit(def);
@@ -333,11 +333,11 @@ test("definition CRUD and transcript edits use one shared operation contract", a
     });
   const created = await op("evals create", { eval: seed() });
   assert.equal(created.item.revision, 1);
-  await op("evals tools set", { toolID: "inspect", output: "default" });
+  await op("evals tools set", { toolID: "inspect", output: {content: "default"} });
   await op("evals tools set", {
     toolID: "inspect",
     input: { page: 2 },
-    output: 42,
+    output: {content: "42"},
   });
   assert.equal((await op("evals tools list")).items.length, 2);
   await op("evals tools delete", { toolID: "inspect" });
@@ -400,7 +400,7 @@ test("CLI file shortcuts create/edit offline definitions and reject conflicting 
   const file = path.join(f.home, "example.json"),
     output = path.join(f.home, "output.json");
   await writeFile(file, JSON.stringify(seed()));
-  await writeFile(output, '{"found":true}');
+  await writeFile(output, JSON.stringify({content: JSON.stringify({found:true})}));
   assert.equal(cli("evals", "create", "--file", file).ok, true);
   cli(
     "evals",
@@ -414,7 +414,7 @@ test("CLI file shortcuts create/edit offline definitions and reject conflicting 
   );
   assert.deepEqual(
     cli("evals", "tools", "list", "example").result.items[0].output,
-    { found: true },
+    {content: JSON.stringify({found:true}), attachments: []},
   );
   const id = cli("evals", "transcript", "get", "example").result.messages[0]
     .messageID;
@@ -561,8 +561,8 @@ test("restart grades pending completions but does not replay an uncertain execut
 test("eval waits include grading and return its verdict without rerunning work", async (t) => {
   const f = await fixture(t, () => finish("done"));
   const run = await f.submit();
-  const { getCommand } = await import("../dist/utils/commands/registry.js");
-  const { waitForWork } = await import("../dist/cli.js");
+  const { getCommand } = await import("../../dist/utils/commands/registry.js");
+  const { waitForWork } = await import("../../dist/cli.js");
   const command = getCommand("runs get")!;
   const original = command.handler;
   let reads = 0;

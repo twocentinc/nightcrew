@@ -171,6 +171,7 @@ export async function runExecutable(options: {
   signal?: AbortSignal;
   extraInputs?: string[];
   discardOutput?: boolean;
+  maxOutputBytes?: number;
   errors: {
     timeout: string;
     interrupted: string;
@@ -210,7 +211,7 @@ export async function runExecutable(options: {
     if (options.signal?.aborted) abort();
     child.stdout?.on("data", (chunk: Buffer) => {
       bytes += chunk.length;
-      if (bytes > 1048576) stop(options.errors.limit);
+      if (bytes > (options.maxOutputBytes ?? 1048576)) stop(options.errors.limit);
       else chunks.push(chunk);
     });
     child.stdin!.on("error", () => {});

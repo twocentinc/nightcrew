@@ -1,6 +1,6 @@
 import path from "node:path";
 import { z } from "zod";
-import { id } from "./common.js";
+import { attachmentSchema, id } from "./common.js";
 const validators = new Map<string, z.ZodType>();
 export function toolValidator(parameters: ToolDefinition["parameters"]) {
   const key = JSON.stringify(parameters);
@@ -44,3 +44,15 @@ export const toolSummarySchema = z.strictObject({
   toolID: id, description: z.string(), hash: z.string(), builtin: z.boolean(),
 });
 export type ToolDefinition = z.infer<typeof toolDefinitionSchema>;
+
+// Every executable returns this envelope. JSON data belongs in content as text.
+export const toolResultSchema = z.strictObject({
+  content: z.string().max(1048576),
+  attachments: z.array(attachmentSchema.extend({
+    mediaType: z.enum(["image/png", "image/jpeg"]),
+  })).max(16).default([]),
+});
+
+export function jsonToolResult(value: unknown) {
+  return { content: JSON.stringify(value) ?? "null", attachments: [] };
+}

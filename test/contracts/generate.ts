@@ -5,12 +5,12 @@ import {
   commandCatalog,
   exportSchemas,
   globalOptions,
-} from "../dist/utils/commands/registry.js";
+} from "../../dist/utils/commands/registry.js";
 import {
   SCHEMA_VERSION,
   PROTOCOL_VERSION,
   EXIT_CODES,
-} from "../dist/engine/protocol.js";
+} from "../../dist/engine/protocol.js";
 export function canonical<T>(value: T): T {
   if (Array.isArray(value)) return value.map(canonical) as T;
   if (value && typeof value === "object")
@@ -35,7 +35,7 @@ export function contract() {
   });
 }
 export async function updateSnapshots() {
-  const root = new URL("./snapshots/", import.meta.url);
+  const root = new URL("../snapshots/", import.meta.url);
   const archive = new URL(`versions/v${SCHEMA_VERSION}.json`, root);
   const current = contract();
   const encode = (value: unknown) => JSON.stringify(value, null, 2) + "\n";

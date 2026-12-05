@@ -487,14 +487,14 @@ if (
       if (input.length > 16000) throw Error("Input too large");
     }
     console.log(
-      JSON.stringify({ ok: true, result: await inspect(JSON.parse(input)) }),
+      JSON.stringify({ content: JSON.stringify({ ok: true, result: await inspect(JSON.parse(input)) }) }),
     );
   } catch (e: unknown) {
     console.log(
-      JSON.stringify({
+      JSON.stringify({ content: JSON.stringify({
         ok: false,
         error: { message: e instanceof Error ? e.message : String(e) },
-      }),
+      }) }),
     );
   }
 }

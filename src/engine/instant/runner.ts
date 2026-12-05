@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Message } from "../../schemas/common.js";
-import { isImageAttachment } from "../media.js";
+import { isImageAttachment, toolResult } from "../media.js";
 import { type Event } from "../../schemas/event.js";
 import { executeModelTool } from "../capabilities/registry.js";
 import { withSkillCatalog } from "../capabilities/skills.js";
@@ -111,8 +111,7 @@ export class InstantRunner {
           const message: Message = {
             messageID: randomUUID(),
             role: "tool",
-            content: JSON.stringify(output),
-            attachments: [],
+            ...toolResult(output, this.ports.dependencies.storage.store.config.models.find(model => model.modelID === c.input.modelID)),
             toolCalls: [],
             toolCallID: call.callID,
           };

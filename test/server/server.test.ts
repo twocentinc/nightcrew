@@ -1,5 +1,5 @@
-import { readStream } from "../dist/engine/models/stream.js";
-import { runtimeConfig } from "./fixtures.ts";
+import { readStream } from "../../dist/engine/models/stream.js";
+import { runtimeConfig } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, writeFile, rm, readFile, readdir } from "node:fs/promises";
@@ -7,8 +7,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { startServer } from "../dist/server/http.js";
-import { tokenHash } from "../dist/storage/config.js";
+import { startServer } from "../../dist/server/http.js";
+import { tokenHash } from "../../dist/storage/config.js";
 const token = "test-only-token";
 const message = (content = "hello") => ({
   messageID: randomUUID(),
@@ -433,7 +433,7 @@ test("malformed state blocks new admission without hiding healthy history", asyn
 });
 
 test("managed llama router provisions from PATH and parses streamed completions", async (t) => {
-  const { LlamaRuntime } = await import("../dist/engine/models/runtime.js");
+  const { LlamaRuntime } = await import("../../dist/engine/models/runtime.js");
   const { chmod } = await import("node:fs/promises");
   const directory = await mkdtemp(
     path.join(tmpdir(), "nightcrew-process-test-"),
@@ -550,7 +550,7 @@ test("active timeout settles a run and hook delivery survives restart without re
 });
 
 test("custom executable tools run with snapshotted definitions and appear in discovery", async (t) => {
-  const { manage } = await import("../dist/utils/commands/management.js");
+  const { manage } = await import("../../dist/utils/commands/management.js");
   let calls = 0;
   const f = await fixture(t, async (input?: any) => {
     calls++;
@@ -581,7 +581,7 @@ test("custom executable tools run with snapshotted definitions and appear in dis
     executablePath: process.execPath,
     argv: [
       "-e",
-      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({answer:"read-only"})));',
+      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({content:JSON.stringify({answer:"read-only"})})));',
     ],
     parameters: {
       type: "object" as const,
@@ -874,7 +874,7 @@ test("daemon logging changes live without changing unrelated configuration", asy
 });
 
 test("audio adapter sends output settings and the WAV attachment to transcription", async (t) => {
-  const { LlamaRuntime } = await import("../dist/engine/models/runtime.js");
+  const { LlamaRuntime } = await import("../../dist/engine/models/runtime.js");
   const { chmod } = await import("node:fs/promises");
   const home = await mkdtemp(path.join(tmpdir(), "nightcrew-audio-"));
   const binary = path.join(home, "llama-server");
@@ -939,7 +939,7 @@ test("audio adapter sends output settings and the WAV attachment to transcriptio
 });
 
 test("stream parser separates thinking from answers and tool calls across byte chunks", async () => {
-  const { LlamaRuntime } = await import("../dist/engine/models/runtime.js");
+  const { LlamaRuntime } = await import("../../dist/engine/models/runtime.js");
   const runtime = new LlamaRuntime(() => runtimeConfig({ models: [] }));
   const chunks: any[] = [
     { reasoning_content: "Check " },
@@ -998,8 +998,8 @@ test("stream parser separates thinking from answers and tool calls across byte c
 test("management HTTP and CLI share every oRPC operation contract", async (t) => {
   const f = await fixture(t);
   const { operationDefinitions } =
-    await import("../dist/utils/commands/operations.js");
-  const { getCommand } = await import("../dist/utils/commands/registry.js");
+    await import("../../dist/utils/commands/operations.js");
+  const { getCommand } = await import("../../dist/utils/commands/registry.js");
   for (const op of operationDefinitions) {
     const command = getCommand(op.name);
     assert.equal(command!.request, op.request, op.name);
@@ -1112,7 +1112,7 @@ test("failed generation retains partial answer, thinking and tool fragments as v
     new AbortController().signal,
   );
   assert.equal(
-    visible.find((e?: any) => e.attempt)?.attempt.reasoningContent,
+    JSON.parse(visible.content).find((e?: any) => e.attempt)?.attempt.reasoningContent,
     "unfinished reasoning",
   );
   assert.equal(run.attempts[0].toolCalls[0].arguments, '{"incomplete":');
@@ -1125,7 +1125,7 @@ test("failed generation retains partial answer, thinking and tool fragments as v
     transcript.find((e?: any) => e.attempt)?.attempt.text,
     "partial answer",
   );
-  const { exportRun, verifyRun } = await import("../dist/storage/artifacts.js");
+  const { exportRun, verifyRun } = await import("../../dist/storage/artifacts.js");
   const destination = path.join(f.home, "exports", "evidence");
   const { mkdir } = await import("node:fs/promises");
   await mkdir(path.dirname(destination));
@@ -1319,7 +1319,7 @@ test("agent loops automatically discover and load snapshotted skill files on dem
     };
   });
   const { managementClient } =
-    await import("../dist/utils/commands/operations.js");
+    await import("../../dist/utils/commands/operations.js");
   const api = managementClient(f.app.service);
   const skill = {
     skillID: "review",
@@ -1385,7 +1385,7 @@ test("agent loops automatically discover and load snapshotted skill files on dem
   );
   assert.deepEqual(run.agent.toolIDs, []);
   assert.equal(run.skills[0].files[0].content, "REFERENCE CONTENT");
-  const { verifyRun } = await import("../dist/storage/artifacts.js");
+  const { verifyRun } = await import("../../dist/storage/artifacts.js");
   assert.equal((await verifyRun(f.app.service, run.runID)).valid, true);
 });
 
@@ -1440,7 +1440,7 @@ test("instant chats execute selected skills automatically and return client-owne
     };
   });
   const { managementClient } =
-    await import("../dist/utils/commands/operations.js");
+    await import("../../dist/utils/commands/operations.js");
   await managementClient(f.app.service)["skills create"]({
     resourceID: undefined,
     request: {
@@ -1580,7 +1580,7 @@ for (const instant of [false, true]) {
       };
     });
     const { managementClient } =
-      await import("../dist/utils/commands/operations.js");
+      await import("../../dist/utils/commands/operations.js");
     await managementClient(f.app.service)["skills create"]({
       resourceID: undefined,
       request: {
@@ -1617,7 +1617,7 @@ for (const instant of [false, true]) {
         const r = await f.app.service.storage.read(submitted.body.runID);
         return ["completed", "invalidOutput", "failed"].includes(r.state) && r;
       });
-      const { verifyRun } = await import("../dist/storage/artifacts.js");
+      const { verifyRun } = await import("../../dist/storage/artifacts.js");
       assert.equal(
         (await verifyRun(f.app.service, completed.runID)).valid,
         true,
@@ -1649,15 +1649,15 @@ test("history tools exclude the current nonterminal run", async (t) => {
     "{}",
     signal,
   );
-  assert.deepEqual(list, []);
+  assert.deepEqual(JSON.parse(list.content), []);
   const history = await f.app.service["toolStep"].invokeTool(
     run,
     "runs_transcript",
     JSON.stringify({ runID: run.runID }),
     signal,
   );
-  assert.equal(history.ok, false);
-  assert.equal(history.error.code, "current_run_history");
+  assert.equal(JSON.parse(history.content).ok, false);
+  assert.equal(JSON.parse(history.content).error.code, "current_run_history");
 });
 
 test("worker history bounds long evidence while administrator transcripts remain complete", async (t) => {
@@ -1714,8 +1714,8 @@ test("worker history bounds long evidence while administrator transcripts remain
     JSON.stringify({ runID: run.runID, offset, limit: 100 }),
     new AbortController().signal,
   );
-  assert.equal(oversized[0].truncated, true);
-  assert.equal(oversized[0].nextOffset, offset + 1);
+  assert.equal(JSON.parse(oversized.content)[0].truncated, true);
+  assert.equal(JSON.parse(oversized.content)[0].nextOffset, offset + 1);
   assert(JSON.stringify(oversized).length < 12500);
 });
 
@@ -1753,7 +1753,7 @@ test("agent sampling settings are validated, snapshotted and forwarded to infere
   });
   assert.deepEqual(sampled, sampling);
   assert.deepEqual(run.agent.sampling, sampling);
-  const { agentSchema } = await import("../dist/schemas/agent.js");
+  const { agentSchema } = await import("../../dist/schemas/agent.js");
   assert.equal(agentSchema.safeParse(run.agent).success, true);
   assert.equal(
     agentSchema.safeParse({ ...run.agent, sampling: { presencePenalty: 3 } })
@@ -1876,7 +1876,7 @@ test("fleet overview HTTP uses the same authenticated outcome contract as the CL
 });
 
 test("length finish reasons are recoverable only for managed continuations; broken streams still fail", async () => {
-  const { LlamaRuntime } = await import("../dist/engine/models/runtime.js");
+  const { LlamaRuntime } = await import("../../dist/engine/models/runtime.js");
   const runtime = new LlamaRuntime(() => runtimeConfig({}));
   const response = (done = true, finish = "length") =>
     new Response(
@@ -1974,7 +1974,7 @@ test("instant completion is published only after its cooldown is durable", async
 });
 
 test("runtime reports loading and unloading until their operations settle", async () => {
-  const { LlamaRuntime } = await import("../dist/engine/models/runtime.js");
+  const { LlamaRuntime } = await import("../../dist/engine/models/runtime.js");
   const runtime = new LlamaRuntime(() =>
     runtimeConfig({ models: [{ modelID: "q", kind: "chat" }] }),
   );
@@ -2114,7 +2114,7 @@ test("HTTP eval definitions create ordinary runs and expose completed grading", 
 
 test("capability patches preserve omitted fields and lists expose only summaries", async (t) => {
   const f = await fixture(t);
-  const {managementClient} = await import("../dist/utils/commands/operations.js");
+  const {managementClient} = await import("../../dist/utils/commands/operations.js");
   const api = managementClient(f.app.service);
   const tool = {toolID:"patchable",description:"before",executablePath:process.execPath,argv:["--version"],timeoutMs:3210,parameters:{type:"object"}};
   const created = await api["tools create"]({resourceID:undefined,request:{tool}});

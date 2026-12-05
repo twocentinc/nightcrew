@@ -18,6 +18,8 @@ import { readSkillFiles } from "./skills.js";
 
 import {
   toolDefinitionSchema,
+  toolResultSchema,
+  jsonToolResult,
   toolValidator,
   type ToolDefinition,
 } from "../../schemas/tool.js";
@@ -203,6 +205,7 @@ async function executeValidatedTool(
     executable: tool.executablePath,
     argv,
     input: JSON.stringify(validated) + "\n",
+    maxOutputBytes: 12 * 1024 * 1024,
     timeoutMs: tool.timeoutMs,
     signal,
     extraInputs: context?.skills ? [JSON.stringify(context.skills)] : undefined,
@@ -225,9 +228,9 @@ async function executeValidatedTool(
     },
   });
   try {
-    return JSON.parse(output.toString("utf8"));
+    return toolResultSchema.parse(JSON.parse(output.toString("utf8")));
   } catch {
-    throw Error("Tool must return JSON");
+    throw Error("Tool must return a content/attachments envelope");
   }
 }
 
@@ -244,7 +247,7 @@ export async function executeModelTool(
     code: string,
     message: string,
     outcome: "not_started" | "unknown",
-  ) => ({
+  ) => jsonToolResult({
     ok: false,
     error: { code, message, outcome },
   });
@@ -297,12 +300,12 @@ export async function executeModelTool(
         ? "tool_timeout"
         : reason === "Tool output limit"
           ? "tool_output_limit"
-          : reason === "Tool must return JSON"
+          : reason === "Tool must return a content/attachments envelope"
             ? "invalid_tool_output"
             : "tool_execution_failed";
     return failure(
       code,
-      "The tool did not return a successful JSON result. Continue with other available evidence or report the limitation. The action may have taken effect; verify before repeating any side effect." +
+      "The tool did not return a valid content/attachments result. Continue with other available evidence or report the limitation. The action may have taken effect; verify before repeating any side effect." +
         (tool.toolID === "load_skills"
           ? ' To read instructions, use {"skillIDs":["ID"]}; only request resource paths listed in the returned manifest.'
           : ""),

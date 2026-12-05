@@ -5,10 +5,10 @@ import {
   runProjectionSchema,
   decodeRun,
   encodeRun,
-} from "../dist/schemas/run.js";
-import { executionSchema } from "../dist/schemas/execution.js";
-import { eventSchema } from "../dist/schemas/event.js";
-import { Context } from "../dist/engine/execution/context.js";
+} from "../../dist/schemas/run.js";
+import { executionSchema } from "../../dist/schemas/execution.js";
+import { eventSchema } from "../../dist/schemas/event.js";
+import { Context } from "../../dist/engine/execution/context.js";
 const at = "2026-01-01T00:00:00.000Z";
 function fixture() {
   const messageID = randomUUID();
@@ -215,7 +215,7 @@ test("completed instant events retain model output-limit metadata", () => {
 });
 
 test("historical hook attempts retain evidence but latest invocation determines outcome", async () => {
-  const {runOutcome} = await import("../dist/engine/supervision.js");
+  const {runOutcome} = await import("../../dist/engine/supervision.js");
   const run = fixture();
   const receipt = { receiptID: randomUUID(), hookID: "delivery", eventID: run.events[1]!.eventID,
     startedAt: at, finishedAt: at, purpose: "delivery" as const, executablePath: "/old",

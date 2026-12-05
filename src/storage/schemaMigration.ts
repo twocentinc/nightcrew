@@ -1,3 +1,4 @@
+import { toolResultSchema, jsonToolResult } from "../schemas/tool.js";
 import { agentSchema } from "../schemas/agent.js";
 /** Offline schema conversion. Runtime readers never call these converters. */
 import { canonical } from "../utils/json.js";
@@ -41,6 +42,8 @@ export function upgradeDefinition(value: any) {
   const result = structuredClone(value);
   generation(result.overrides ?? {});
   for (const rule of result.tools ?? []) {
+    rule.output = toolResultSchema.safeParse(rule.output).success
+      ? toolResultSchema.parse(rule.output) : jsonToolResult(rule.output);
     if (rule.tool !== undefined) {
       rule.toolID = rule.tool;
       delete rule.tool;
@@ -60,8 +63,11 @@ export function upgradeContract(value: any): any {
   if (typeof value.evalID === "string" && typeof value.agentID === "string")
     return upgradeDefinition(value);
   const result: any = { ...value };
+  if (typeof result.toolID === "string" && typeof result.executablePath === "string")
+    delete result.outputFormat;
   for (const [key, item] of Object.entries(value)) {
     if (["messages", "parameters", "finishSchema", "schema", "content", "arguments", "output"].includes(key)) continue;
+    if (key === "outputFormat" && typeof value.toolID === "string" && typeof value.executablePath === "string") continue;
     result[key] = upgradeContract(item);
   }
   if (typeof result.receiptID === "string" && typeof result.hookID === "string") {
