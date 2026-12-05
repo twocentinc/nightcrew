@@ -1,3 +1,4 @@
+import { imageToolResult } from "../media.js";
 import { overrideTool } from "../evals/tools.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -197,14 +198,20 @@ export class ToolExecution {
                 call.arguments,
                 controller.signal,
               );
+        const definition = this.ports.registry.runTools(r).find(t => t.toolID === call.name);
+        const result = definition?.outputFormat === "image"
+          ? imageToolResult(
+              output,
+              this.ports.storage.store.config.models.find(model => model.modelID === r.agent.modelID),
+            )
+          : {
+              content: r.evaluation && typeof output === "string" ? output : JSON.stringify(output),
+              attachments: [],
+            };
         const m: Message = {
           messageID: randomUUID(),
           role: "tool",
-          content:
-            r.evaluation && typeof output === "string"
-              ? output
-              : JSON.stringify(output),
-          attachments: [],
+          ...result,
           toolCalls: [],
           toolCallID: call.callID,
         };

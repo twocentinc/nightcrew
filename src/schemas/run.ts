@@ -21,6 +21,7 @@ import {
 import { agentSchema, skillSchema, triggerSourceSchema } from "./agent.js";
 import {
   id,
+  allowsAttachments,
   messageSchema,
   timestamp,
   userMessageSchema,
@@ -293,7 +294,7 @@ export function validateTranscript(
   const calls = new Set<string>(),
     results = new Set<string>();
   for (const message of run.messages) {
-    if (message.attachments.length && message.role !== "user")
+    if (!allowsAttachments(message))
       throw Error("Invalid attachments");
     if (message.toolCalls.length && message.role !== "assistant")
       throw Error("Invalid tool calls");

@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
 import { agentSchema } from "../../schemas/agent.js";
-import { id, messageSchema, timestamp } from "../../schemas/common.js";
+import { allowsAttachments, id, messageSchema, timestamp } from "../../schemas/common.js";
 import { canonical } from "../../utils/json.js";
 
 export const jsonObject = z.record(z.string(), z.json());
@@ -88,10 +88,10 @@ export const evalSchema = z
           code: "custom",
           message: "Only assistant messages can call tools",
         });
-      if (m.role !== "user" && m.attachments.length)
+      if (!allowsAttachments(m))
         ctx.addIssue({
           code: "custom",
-          message: "Only user messages can have attachments",
+          message: "Only user messages or image tool results may carry attachments",
         });
       if (m.role !== "tool" && [...calls].some((c) => !answered.has(c)))
         ctx.addIssue({

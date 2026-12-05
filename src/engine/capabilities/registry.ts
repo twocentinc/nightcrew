@@ -203,6 +203,7 @@ async function executeValidatedTool(
     executable: tool.executablePath,
     argv,
     input: JSON.stringify(validated) + "\n",
+    maxOutputBytes: tool.outputFormat === "image" ? 12 * 1024 * 1024 : 1048576,
     timeoutMs: tool.timeoutMs,
     signal,
     extraInputs: context?.skills ? [JSON.stringify(context.skills)] : undefined,

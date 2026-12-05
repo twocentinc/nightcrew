@@ -40,7 +40,7 @@ the runnable agents included with Nightcrew.
 
 ## Development
 
-Current contract: Nightcrew **0.59.0**, protocol **1**, schema **58**.
+Current contract: Nightcrew **0.60.0**, protocol **1**, schema **59**.
 
 Run `npm run lint`, `npm test`, and `npm run test:package`. Real-model tests
 require explicit opt-in. See the

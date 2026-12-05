@@ -206,7 +206,7 @@ for (const committed of [false, true])
     setInterval(()=>{},1000);
     const home=${JSON.stringify(home)},storage=new Storage(home);await storage.initialize();
     const records=new RunRecords({storage}),run=await storage.read(${JSON.stringify(record.runID)});
-    const tools=new ToolExecution({storage,records,registry:{},context:{atStorageLimit:()=>false}});
+    const tools=new ToolExecution({storage,records,registry:{runTools:()=>[]},context:{atStorageLimit:()=>false}});
     tools.invokeTool=async()=>{await appendFile(home+'/calls','call\\n');
       ${committed ? "return {ok:true};" : "await writeFile(home+'/ready','');await new Promise(()=>{});"}
     };

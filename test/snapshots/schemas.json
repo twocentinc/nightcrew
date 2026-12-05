@@ -4286,6 +4286,13 @@
                             "maxLength": 4096,
                             "type": "string"
                           },
+                          "outputFormat": {
+                            "enum": [
+                              "json",
+                              "image"
+                            ],
+                            "type": "string"
+                          },
                           "parameters": {
                             "additionalProperties": {
                               "$ref": "#/$defs/__schema3"
@@ -11449,6 +11456,13 @@
                           },
                           "executablePath": {
                             "maxLength": 4096,
+                            "type": "string"
+                          },
+                          "outputFormat": {
+                            "enum": [
+                              "json",
+                              "image"
+                            ],
                             "type": "string"
                           },
                           "parameters": {
@@ -21701,6 +21715,13 @@
                         "maxLength": 4096,
                         "type": "string"
                       },
+                      "outputFormat": {
+                        "enum": [
+                          "json",
+                          "image"
+                        ],
+                        "type": "string"
+                      },
                       "parameters": {
                         "additionalProperties": {
                           "$ref": "#/$defs/__schema3"
@@ -25255,6 +25276,13 @@
                         "maxLength": 4096,
                         "type": "string"
                       },
+                      "outputFormat": {
+                        "enum": [
+                          "json",
+                          "image"
+                        ],
+                        "type": "string"
+                      },
                       "parameters": {
                         "additionalProperties": {
                           "$ref": "#/$defs/__schema3"
@@ -28475,6 +28503,13 @@
                       },
                       "executablePath": {
                         "maxLength": 4096,
+                        "type": "string"
+                      },
+                      "outputFormat": {
+                        "enum": [
+                          "json",
+                          "image"
+                        ],
                         "type": "string"
                       },
                       "parameters": {
@@ -40994,6 +41029,13 @@
             "maxLength": 4096,
             "type": "string"
           },
+          "outputFormat": {
+            "enum": [
+              "json",
+              "image"
+            ],
+            "type": "string"
+          },
           "parameters": {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
@@ -41092,6 +41134,13 @@
                 "type": "string"
               },
               "hash": {
+                "type": "string"
+              },
+              "outputFormat": {
+                "enum": [
+                  "json",
+                  "image"
+                ],
                 "type": "string"
               },
               "parameters": {
@@ -41209,6 +41258,13 @@
               "hash": {
                 "type": "string"
               },
+              "outputFormat": {
+                "enum": [
+                  "json",
+                  "image"
+                ],
+                "type": "string"
+              },
               "parameters": {
                 "additionalProperties": {
                   "$ref": "#/$defs/__schema0"
@@ -41320,6 +41376,13 @@
             "type": "string"
           },
           "hash": {
+            "type": "string"
+          },
+          "outputFormat": {
+            "enum": [
+              "json",
+              "image"
+            ],
             "type": "string"
           },
           "parameters": {
@@ -41461,6 +41524,13 @@
             "maxLength": 4096,
             "type": "string"
           },
+          "outputFormat": {
+            "enum": [
+              "json",
+              "image"
+            ],
+            "type": "string"
+          },
           "parameters": {
             "additionalProperties": {
               "$ref": "#/$defs/__schema0"
@@ -41548,6 +41618,13 @@
                 "type": "string"
               },
               "hash": {
+                "type": "string"
+              },
+              "outputFormat": {
+                "enum": [
+                  "json",
+                  "image"
+                ],
                 "type": "string"
               },
               "parameters": {

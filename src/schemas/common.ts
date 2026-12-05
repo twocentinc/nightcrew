@@ -26,6 +26,11 @@ export const toolCallSchema = z.strictObject({
   name: z.string().max(128),
   arguments: z.string().max(64000),
 });
+export function allowsAttachments(message: {role: string; attachments: {mediaType: string}[]}) {
+  return !message.attachments.length || message.role === "user" ||
+    (message.role === "tool" && message.attachments.every(a =>
+      a.mediaType === "image/png" || a.mediaType === "image/jpeg"));
+}
 export const messageSchema = z.strictObject({
   messageID: uuid,
   thinking: z.boolean().optional(),
@@ -36,8 +41,8 @@ export const messageSchema = z.strictObject({
   toolCalls: z.array(toolCallSchema).max(32).default([]),
   toolCallID: id.nullable().default(null),
 }).superRefine((message, ctx) => {
-  if (message.role !== "user" && message.attachments.length)
-    ctx.addIssue({code: "custom", path: ["attachments"], message: "Only user messages may carry attachments"});
+  if (!allowsAttachments(message))
+    ctx.addIssue({code: "custom", path: ["attachments"], message: "Only user messages or image tool results may carry attachments"});
   if (message.role !== "assistant" && message.toolCalls.length)
     ctx.addIssue({code: "custom", path: ["toolCalls"], message: "Only assistant messages may call tools"});
   if (message.role === "tool" ? !message.toolCallID : message.toolCallID !== null)

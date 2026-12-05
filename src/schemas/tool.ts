@@ -1,6 +1,6 @@
 import path from "node:path";
 import { z } from "zod";
-import { id } from "./common.js";
+import { attachmentSchema, id } from "./common.js";
 const validators = new Map<string, z.ZodType>();
 export function toolValidator(parameters: ToolDefinition["parameters"]) {
   const key = JSON.stringify(parameters);
@@ -23,6 +23,7 @@ export const toolDefinitionSchema = executableSchema
     toolID: id,
     description: z.string().min(1).max(2000),
     parameters: z.record(z.string(), z.json()),
+    outputFormat: z.enum(["json", "image"]).optional(),
 
   })
   .superRefine((value, ctx) => {
@@ -44,3 +45,11 @@ export const toolSummarySchema = z.strictObject({
   toolID: id, description: z.string(), hash: z.string(), builtin: z.boolean(),
 });
 export type ToolDefinition = z.infer<typeof toolDefinitionSchema>;
+
+// Opt-in executable output. Image bytes are never serialized into model-visible text.
+export const imageToolResultSchema = z.strictObject({
+  content: z.string().max(262144),
+  attachments: z.array(attachmentSchema.extend({
+    mediaType: z.enum(["image/png", "image/jpeg"]),
+  })).max(16),
+});
