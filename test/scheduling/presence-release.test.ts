@@ -5,13 +5,13 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { Service, type Runtime } from "../dist/engine/service.js";
-import type { Runner } from "../dist/engine/execution/runner.js";
-import { LlamaRuntime } from "../dist/engine/models/runtime.js";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { callOperation } from "../dist/utils/commands/operations.js";
-import { agentDraft, runtimeConfig, settings } from "./fixtures.ts";
+import { Service, type Runtime } from "../../dist/engine/service.js";
+import type { Runner } from "../../dist/engine/execution/runner.js";
+import { LlamaRuntime } from "../../dist/engine/models/runtime.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { callOperation } from "../../dist/utils/commands/operations.js";
+import { agentDraft, runtimeConfig, settings } from "../support/fixtures.ts";
 
 const answer = {
   text: "done",

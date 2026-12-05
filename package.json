@@ -10,11 +10,11 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
     "lint": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json",
-    "test": "npm run build && node --experimental-strip-types --test test/*.test.ts examples/*/test.ts examples/*/*.test.ts",
+    "test": "npm run build && node --experimental-strip-types --test test/cli/*.test.ts test/contracts/*.test.ts test/execution/*.test.ts test/models/*.test.ts test/scheduling/*.test.ts test/server/*.test.ts test/storage/*.test.ts examples/*/test.ts examples/*/*.test.ts",
     "prepack": "npm run build",
-    "contracts:check": "npm run build && node --experimental-strip-types --test test/contracts.test.ts",
-    "contracts:update": "npm run build && node --experimental-strip-types test/contracts.ts --update",
-    "test:package": "npm run build && NIGHTCREW_TEST_PACKAGE=1 node --experimental-strip-types --test test/package.test.ts",
+    "contracts:check": "npm run build && node --experimental-strip-types --test test/contracts/contracts.test.ts",
+    "contracts:update": "npm run build && node --experimental-strip-types test/contracts/generate.ts --update",
+    "test:package": "npm run build && NIGHTCREW_TEST_PACKAGE=1 node --experimental-strip-types --test test/cli/package.test.ts",
     "test:live": "node --experimental-strip-types --test test/live/*.test.ts"
   },
   "engines": {

@@ -6,14 +6,14 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
-import { settings, agentDraft } from "./fixtures.ts";
-import { evalSchema } from "../dist/engine/evals/format.js";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import { callOperation as rawOperation } from "../dist/utils/commands/operations.js";
-import { gradeRun, snapshotGrader } from "../dist/engine/evals/results.js";
-import { EvalStore } from "../dist/storage/evals.js";
+import { settings, agentDraft } from "../support/fixtures.ts";
+import { evalSchema } from "../../dist/engine/evals/format.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import { callOperation as rawOperation } from "../../dist/utils/commands/operations.js";
+import { gradeRun, snapshotGrader } from "../../dist/engine/evals/results.js";
+import { EvalStore } from "../../dist/storage/evals.js";
 const operation: (...args: Parameters<typeof rawOperation>) => Promise<any> =
   rawOperation;
 const finishSchema = {
@@ -561,8 +561,8 @@ test("restart grades pending completions but does not replay an uncertain execut
 test("eval waits include grading and return its verdict without rerunning work", async (t) => {
   const f = await fixture(t, () => finish("done"));
   const run = await f.submit();
-  const { getCommand } = await import("../dist/utils/commands/registry.js");
-  const { waitForWork } = await import("../dist/cli.js");
+  const { getCommand } = await import("../../dist/utils/commands/registry.js");
+  const { waitForWork } = await import("../../dist/cli.js");
   const command = getCommand("runs get")!;
   const original = command.handler;
   let reads = 0;

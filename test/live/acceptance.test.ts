@@ -1,4 +1,4 @@
-import { runtimeConfig } from "../fixtures.ts";
+import { runtimeConfig } from "../support/fixtures.ts";
 // Explicit inference opt-in; stop other Nightcrew daemons before executing.
 import test from "node:test";
 import assert from "node:assert/strict";

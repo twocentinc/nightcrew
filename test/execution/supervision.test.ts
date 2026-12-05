@@ -1,4 +1,4 @@
-import { settings, agentDraft, compactionFixture } from "./fixtures.ts";
+import { settings, agentDraft, compactionFixture } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
@@ -6,25 +6,25 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import { manage as rawmanage } from "../dist/utils/commands/management.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import { manage as rawmanage } from "../../dist/utils/commands/management.js";
 const manage: (...args: Parameters<typeof rawmanage>) => Promise<any> =
   rawmanage;
 import {
   operations,
   callOperation as rawcallOperation,
-} from "../dist/utils/commands/operations.js";
+} from "../../dist/utils/commands/operations.js";
 const callOperation: (
   ...args: Parameters<typeof rawcallOperation>
 ) => Promise<any> = rawcallOperation;
 import {
   runOutcome,
   loopProblem,
-} from "../dist/engine/supervision.js";
-import { validateSummaryEvidence } from "../dist/engine/compaction/evidence.js";
-import { compactionInstructions } from "../dist/engine/compaction/format.js";
+} from "../../dist/engine/supervision.js";
+import { validateSummaryEvidence } from "../../dist/engine/compaction/evidence.js";
+import { compactionInstructions } from "../../dist/engine/compaction/format.js";
 const input = () => ({
   messageID: randomUUID(),
   content: "perform the task",
@@ -392,7 +392,7 @@ test("output-limit chunks form one JSON answer and remain inspectable", async (t
   assert.equal(r.attempts[0].reason, "output_limit");
   assert.equal(r.attempts[0].text, '{"answer":');
   assert.equal(r.attempts[0].messageID, r.messages.at(-1).messageID);
-  const { verifyRun } = await import("../dist/storage/artifacts.js");
+  const { verifyRun } = await import("../../dist/storage/artifacts.js");
   assert.equal((await verifyRun(f.service, r.runID)).valid, true);
 });
 

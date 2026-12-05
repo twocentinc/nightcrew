@@ -9,15 +9,15 @@ import {
   commandDefinitions,
   help,
   exportSchemas,
-} from "../dist/utils/commands/registry.js";
-import { parseCLI } from "../dist/cli.js";
+} from "../../dist/utils/commands/registry.js";
+import { parseCLI } from "../../dist/cli.js";
 import {
   Execution,
   withoutExecution,
   checkpoint,
-} from "../dist/engine/execution/process.js";
-import { Storage } from "../dist/storage/store.js";
-const cli = new URL("../dist/cli.js", import.meta.url).pathname;
+} from "../../dist/engine/execution/process.js";
+import { Storage } from "../../dist/storage/store.js";
+const cli = new URL("../../dist/cli.js", import.meta.url).pathname;
 const call = (args: string[], { keepStdin = false } = {}) =>
   new Promise<any>((resolve, reject) => {
     const child = spawn(process.execPath, [cli, ...args], {
@@ -137,7 +137,7 @@ test("diagnostics report missing configuration without creating a runtime home",
 });
 
 test("eval submission uses ordinary deadlines and optional wait", async () => {
-  const { parseCLI } = await import("../dist/cli.js");
+  const { parseCLI } = await import("../../dist/cli.js");
   assert.equal(parseCLI(["evals", "run", "sample"]).timeoutMs, 90000);
   assert.equal(
     parseCLI(["evals", "run", "sample", "--wait", "--timeout", "120m"])
@@ -156,7 +156,7 @@ test("eval submission uses ordinary deadlines and optional wait", async () => {
 });
 
 test("command names use words without hyphens and removed commands are rejected", async () => {
-  const { help } = await import("../dist/utils/commands/registry.js");
+  const { help } = await import("../../dist/utils/commands/registry.js");
   for (const name of help("", true).commands)
     assert.equal(name.includes("-"), false, name);
   for (const args of [
@@ -216,8 +216,8 @@ test("schema 42 exposes only the simplified command names", () => {
 
 test("dynamic operation parsing keeps request types and rejects unknown commands", async () => {
   const { parseOperation } =
-    await import("../dist/utils/commands/definition.js");
-  const { operationInputs } = await import("../dist/commands/agents.js");
+    await import("../../dist/utils/commands/definition.js");
+  const { operationInputs } = await import("../../dist/commands/agents.js");
   const parsed = parseOperation(operationInputs, "agents delete", {
     agentVersion: 7,
   });

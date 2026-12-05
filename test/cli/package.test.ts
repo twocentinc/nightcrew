@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const exec = promisify(execFile);
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../", import.meta.url));
 test(
   "packed package installs and exposes working CLI and examples",
   {
@@ -189,7 +189,7 @@ test(
         );
       const pkg = JSON.parse(
         (
-          await readFile(new URL("../package.json", import.meta.url), "utf8")
+          await readFile(new URL("../../package.json", import.meta.url), "utf8")
         ).toString(),
       );
       assert.equal((await call(["version"])).result.version, pkg.version);

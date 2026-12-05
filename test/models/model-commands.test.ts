@@ -5,12 +5,12 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { randomUUID } from "node:crypto";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service, type Runtime } from "../dist/engine/service.js";
-import { callOperation } from "../dist/utils/commands/operations.js";
-import { parseCLI } from "../dist/cli.js";
-import { settings } from "./fixtures.ts";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service, type Runtime } from "../../dist/engine/service.js";
+import { callOperation } from "../../dist/utils/commands/operations.js";
+import { parseCLI } from "../../dist/cli.js";
+import { settings } from "../support/fixtures.ts";
 const answer = {
   text: "Hello!",
   toolCalls: [],
@@ -275,10 +275,10 @@ test("shutdown aborts and settles transient inference before closing the runtime
 
 test("consolidated commands reject retired surfaces and evaluate policy only on request", async (t) => {
   const f = await setup(t);
-  const { requestSchemas } = await import("../dist/utils/commands/inputs.js");
-  const { configSchema } = await import("../dist/schemas/config.js");
+  const { requestSchemas } = await import("../../dist/utils/commands/inputs.js");
+  const { configSchema } = await import("../../dist/schemas/config.js");
   const { executionSlots } =
-    await import("../dist/engine/scheduling/policy.js");
+    await import("../../dist/engine/scheduling/policy.js");
   for (const words of [
     ["scheduler", "explain"],
     ["runs", "search", "hello"],
@@ -336,7 +336,7 @@ test("consolidated commands reject retired surfaces and evaluate policy only on 
 
 test("instant inputs reject slot selection and admit requests through the designated slot", async (t) => {
   const f = await setup(t);
-  const { requestSchemas } = await import("../dist/utils/commands/inputs.js");
+  const { requestSchemas } = await import("../../dist/utils/commands/inputs.js");
   const request = {
     conversationID: randomUUID(),
     messages: [
@@ -375,7 +375,7 @@ test("instant inputs reject slot selection and admit requests through the design
     await delay(10);
   assert.equal(f.service.chat(accepted.requestID).state, "completed");
   const { executionSlots } =
-    await import("../dist/engine/scheduling/policy.js");
+    await import("../../dist/engine/scheduling/policy.js");
   assert.equal(
     f.calls[0]!.slotID,
     executionSlots(f.service.storage.store.config).find((s) => s.instant)!

@@ -1,12 +1,12 @@
-import { validateAttachments, validateImage } from "../dist/engine/media.js";
+import { validateAttachments, validateImage } from "../../dist/engine/media.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { deflateSync } from "node:zlib";
 import {
   attachmentSchema,
   messageSchema,
-} from "../dist/schemas/common.js";
-import { ModelClient } from "../dist/engine/models/client.js";
+} from "../../dist/schemas/common.js";
+import { ModelClient } from "../../dist/engine/models/client.js";
 
 function png(width = 2, height = 2) {
   const chunk = (name: string, bytes: Buffer) => {
@@ -208,8 +208,8 @@ test("images stay binary in chat and use image-aware counting, with no text-toke
 });
 
 test("instant images enforce the full context budget before generation", async () => {
-  const { InstantRunner } = await import("../dist/engine/instant/runner.js");
-  const { runtimeConfig } = await import("./fixtures.ts");
+  const { InstantRunner } = await import("../../dist/engine/instant/runner.js");
+  const { runtimeConfig } = await import("../support/fixtures.ts");
   for (const tokens of [100, 4096]) {
     let generated = false;
     const config = runtimeConfig({ models: [{ modelID: "qwen", kind: "chat", contextTokens: 4096, projectorPath: "/projector" }], scheduler: { instantModelID: "qwen" } });
@@ -234,7 +234,7 @@ test("instant images enforce the full context budget before generation", async (
 });
 
 test("image tool results preserve binary attachments and reject malformed output without leaking base64", async () => {
-  const { toolResult } = await import("../dist/engine/media.js");
+  const { toolResult } = await import("../../dist/engine/media.js");
   const model = {kind: "chat" as const, projectorPath: "/projector"};
   const valid = {content: "photo metadata", attachments: [attachment]};
   assert.deepEqual(toolResult(valid, model), valid);
@@ -261,10 +261,10 @@ test("image tool results preserve binary attachments and reject malformed output
 });
 
 test("external image tools survive paired result persistence and model formatting", async (t) => {
-  const {ToolExecution} = await import("../dist/engine/execution/tools.js");
-  const {executeExternalTool} = await import("../dist/engine/capabilities/registry.js");
-  const {validateTranscript} = await import("../dist/schemas/run.js");
-  const {toolDefinitionSchema} = await import("../dist/schemas/tool.js");
+  const {ToolExecution} = await import("../../dist/engine/execution/tools.js");
+  const {executeExternalTool} = await import("../../dist/engine/capabilities/registry.js");
+  const {validateTranscript} = await import("../../dist/schemas/run.js");
+  const {toolDefinitionSchema} = await import("../../dist/schemas/tool.js");
   const output = {content: "photo metadata", attachments: [attachment]};
   const definition = toolDefinitionSchema.parse({toolID: "photo", description: "read photo", parameters: {type: "object"}, executablePath: process.execPath, argv: ["-e", `process.stdout.write(JSON.stringify(${JSON.stringify(output)}))`]});
   assert.deepEqual(await executeExternalTool(definition, {}, new AbortController().signal), output);
@@ -296,8 +296,8 @@ test("external image tools survive paired result persistence and model formattin
 });
 
 test("all tools require envelopes and enforce bounded output", async () => {
-  const {executeExternalTool} = await import("../dist/engine/capabilities/registry.js");
-  const {toolDefinitionSchema} = await import("../dist/schemas/tool.js");
+  const {executeExternalTool} = await import("../../dist/engine/capabilities/registry.js");
+  const {toolDefinitionSchema} = await import("../../dist/schemas/tool.js");
   const tool = toolDefinitionSchema.parse({toolID: "large", description: "fixture", parameters: {type: "object"}, executablePath: process.execPath, argv: ["-e", 'process.stdout.write(JSON.stringify({content:"x".repeat(1100000),attachments:[]}))']});
   await assert.rejects(executeExternalTool(tool, {}, new AbortController().signal), /envelope/);
   tool.argv = ["-e", 'process.stdout.write(JSON.stringify({content:"x".repeat(1000000)}))'];

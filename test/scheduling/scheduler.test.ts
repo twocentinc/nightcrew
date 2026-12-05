@@ -1,5 +1,5 @@
-import { runtimeConfig } from "./fixtures.ts";
-import { settings, agentDraft } from "./fixtures.ts";
+import { runtimeConfig } from "../support/fixtures.ts";
+import { settings, agentDraft } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -7,10 +7,10 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import { manage as rawmanage } from "../dist/utils/commands/management.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import { manage as rawmanage } from "../../dist/utils/commands/management.js";
 const manage: (...args: Parameters<typeof rawmanage>) => Promise<any> =
   rawmanage;
 import {
@@ -19,7 +19,7 @@ import {
   defaultPlan,
   validatePlan,
   policyPlan,
-} from "../dist/engine/scheduling/policy.js";
+} from "../../dist/engine/scheduling/policy.js";
 const message = (content: string) => ({
   messageID: randomUUID(),
   content,
@@ -464,7 +464,7 @@ test("scheduler partial updates preserve existing limits and hook configuration"
     maxConcurrent: 3,
     maxWaitMs: 123456,
   });
-  const { requestSchemas } = await import("../dist/utils/commands/inputs.js");
+  const { requestSchemas } = await import("../../dist/utils/commands/inputs.js");
   const request: any = requestSchemas["config update"].parse({
     changes: { scheduler: { timersEnabled: false } },
   });

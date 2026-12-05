@@ -1,4 +1,4 @@
-import { runtimeConfig } from "../../fixtures.ts";
+import { runtimeConfig } from "../../support/fixtures.ts";
 import { readFile } from "node:fs/promises";
 import { startServer } from "../../../dist/server/http.js";
 import { LlamaRuntime } from "../../../dist/engine/models/runtime.js";

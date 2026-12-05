@@ -1,12 +1,12 @@
 import test from "node:test";
-import { contract } from "./contracts.ts";
+import { contract } from "./generate.ts";
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 test("public contracts match immutable version snapshots", async () => {
   const current = contract();
-  const root = new URL("./snapshots/", import.meta.url);
+  const root = new URL("../snapshots/", import.meta.url);
   const encode = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
   assert.equal(
     await readFile(
@@ -27,7 +27,7 @@ test("public contracts match immutable version snapshots", async () => {
 });
 
 test("repository-owned source contains no mjs files", async () => {
-  const root = new URL("../", import.meta.url);
+  const root = new URL("../../", import.meta.url);
   const ignored = new Set(["node_modules", ".git", "dist"]);
   async function visit(directory: URL): Promise<void> {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -45,7 +45,7 @@ test("repository-owned source contains no mjs files", async () => {
 });
 
 test("commands directory contains exactly the top-level CLI families", async () => {
-  const files = (await readdir(new URL("../src/commands/", import.meta.url)))
+  const files = (await readdir(new URL("../../src/commands/", import.meta.url)))
     .filter((name) => !name.startsWith("._"))
     .sort();
   const families = [
@@ -60,10 +60,10 @@ test("commands directory contains exactly the top-level CLI families", async () 
 
 test("README release identity agrees with the package and public contract", async () => {
   const pkg = JSON.parse(
-    await readFile(new URL("../package.json", import.meta.url), "utf8"),
+    await readFile(new URL("../../package.json", import.meta.url), "utf8"),
   );
   const readme = await readFile(
-    new URL("../README.md", import.meta.url),
+    new URL("../../README.md", import.meta.url),
     "utf8",
   );
   const current = contract();

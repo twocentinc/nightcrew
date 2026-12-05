@@ -6,11 +6,11 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { control, parseCLI } from "../dist/cli.js";
-import { toolDefinitionSchema } from "../dist/schemas/tool.js";
-import { executeExternalTool as executeResultTool } from "../dist/engine/capabilities/registry.js";
-import { renderPlist } from "../dist/server/startup.js";
-const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
+import { control, parseCLI } from "../../dist/cli.js";
+import { toolDefinitionSchema } from "../../dist/schemas/tool.js";
+import { executeExternalTool as executeResultTool } from "../../dist/engine/capabilities/registry.js";
+import { renderPlist } from "../../dist/server/startup.js";
+const cli = fileURLToPath(new URL("../../dist/cli.js", import.meta.url));
 async function call(
   home: string,
   args: string[],
@@ -614,7 +614,7 @@ test("argv placeholders preserve boundaries and typed stdin without shell evalua
   ]);
   assert.deepEqual(result.input, { ...input, limit: 7 });
   const { resolveToolArgv } =
-    await import("../dist/engine/capabilities/registry.js");
+    await import("../../dist/engine/capabilities/registry.js");
   assert.throws(
     () => resolveToolArgv(["%missing%"], {}),
     /Missing tool parameter/,

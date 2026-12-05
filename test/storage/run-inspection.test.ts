@@ -1,4 +1,4 @@
-import { settings } from "./fixtures.ts";
+import { settings } from "../support/fixtures.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -13,14 +13,14 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { Storage } from "../dist/storage/store.js";
-import { initializeHome } from "../dist/storage/config.js";
-import { Service } from "../dist/engine/service.js";
-import { manage as rawmanage } from "../dist/utils/commands/management.js";
+import { Storage } from "../../dist/storage/store.js";
+import { initializeHome } from "../../dist/storage/config.js";
+import { Service } from "../../dist/engine/service.js";
+import { manage as rawmanage } from "../../dist/utils/commands/management.js";
 const manage: (...args: Parameters<typeof rawmanage>) => Promise<any> =
   rawmanage;
-import { runProjectionSchema, decodeRun } from "../dist/schemas/run.js";
-import { startupLogs } from "../dist/server/startup.js";
+import { runProjectionSchema, decodeRun } from "../../dist/schemas/run.js";
+import { startupLogs } from "../../dist/server/startup.js";
 
 async function fixture(t: import("node:test").TestContext) {
   const root = await mkdtemp(path.join(tmpdir(), "nc-inspect-"));
@@ -249,7 +249,7 @@ test("exports preserve committed source, refuse overwrite, verify checksums and 
   );
   await writeFile(source, before);
   await storage.close();
-  const cli = new URL("../dist/cli.js", import.meta.url).pathname;
+  const cli = new URL("../../dist/cli.js", import.meta.url).pathname;
   const result = spawnSync(
     process.execPath,
     [cli, "runs", "verify", "active", "--home", home],
@@ -335,7 +335,7 @@ test("pending work index survives reload and clears after cancellation", async (
 });
 
 test("a stalled read releases the serialization queue without accepting late results", async (t) => {
-  const { boundedRead } = await import("../dist/storage/files.js");
+  const { boundedRead } = await import("../../dist/storage/files.js");
   const { storage } = await fixture(t);
   let finish: any,
     committed = false;
@@ -373,7 +373,7 @@ test(
 );
 
 test("durable replacement and exclusive claims preserve distinct semantics", async (t) => {
-  const { atomicJSON, claimJSON } = await import("../dist/storage/files.js");
+  const { atomicJSON, claimJSON } = await import("../../dist/storage/files.js");
   const root = await mkdtemp(path.join(tmpdir(), "nc-durable-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const file = path.join(root, "state.json");
@@ -564,7 +564,7 @@ test("transcript projection resolves pending inputs and attempts without changin
 });
 
 test("canonical fingerprints retain persisted hash encoding and ignore object key order", async () => {
-  const { canonical, fingerprint } = await import("../dist/utils/json.js");
+  const { canonical, fingerprint } = await import("../../dist/utils/json.js");
   const { createHash } = await import("node:crypto");
   const expected = '{"a":[{"c":null,"d":true},2],"z":"é"}';
   const value = { z: "é", a: [{ d: true, c: null }, 2] };
@@ -601,9 +601,9 @@ test("holding a queued run has consistent stored and indexed state and releases 
 test("status aggregation preserves per-agent counts, ordering, empty agents and issue truncation", async (t) => {
   const { service, storage, makeRun } = await fixture(t);
   const { summarize, publicSummary } =
-    await import("../dist/storage/transcript.js");
-  const { terminal } = await import("../dist/schemas/common.js");
-  const { triggerSchema } = await import("../dist/schemas/agent.js");
+    await import("../../dist/storage/transcript.js");
+  const { terminal } = await import("../../dist/schemas/common.js");
+  const { triggerSchema } = await import("../../dist/schemas/agent.js");
   const base = await makeRun("base");
   await makeRun("queued", "queued");
   storage.store.agents = [
