@@ -1,4 +1,5 @@
-import { imageToolResult } from "../media.js";
+import { jsonToolResult } from "../../schemas/tool.js";
+import { toolResult } from "../media.js";
 import { overrideTool } from "../evals/tools.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -29,13 +30,13 @@ export class ToolExecution {
         r.agent.mode === "singleTurn" ||
         (r.toolLoop?.turnID === r.turnID && r.toolLoop.finalizing))
     )
-      return {
+      return jsonToolResult({
         ok: false,
         error: {
           code: "tool_not_available",
           message: "Use the runtime-owned finish tool to complete this run.",
         },
-      };
+      });
     const definition =
       this.ports.registry.agentToolIDs(r.agent).includes(name) &&
       this.ports.registry.tools.has(name)
@@ -183,7 +184,7 @@ export class ToolExecution {
         const output =
           r.agent.maxToolCalls !== undefined &&
           callIndex >= r.agent.maxToolCalls
-            ? {
+            ? jsonToolResult({
                 ok: false,
                 error: {
                   code: "tool_budget_exhausted",
@@ -191,23 +192,17 @@ export class ToolExecution {
                   message:
                     "Tool budget exhausted. Return a final answer from the available evidence.",
                 },
-              }
+              })
             : await this.invokeTool(
                 r,
                 call.name,
                 call.arguments,
                 controller.signal,
               );
-        const definition = this.ports.registry.runTools(r).find(t => t.toolID === call.name);
-        const result = definition?.outputFormat === "image"
-          ? imageToolResult(
-              output,
-              this.ports.storage.store.config.models.find(model => model.modelID === r.agent.modelID),
-            )
-          : {
-              content: r.evaluation && typeof output === "string" ? output : JSON.stringify(output),
-              attachments: [],
-            };
+        const result = toolResult(
+          output,
+          this.ports.storage.store.config.models.find(model => model.modelID === r.agent.modelID),
+        );
         const m: Message = {
           messageID: randomUUID(),
           role: "tool",

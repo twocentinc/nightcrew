@@ -233,7 +233,7 @@ test("mixed finish batch executes neither finish nor sibling", async (t) => {
   let invoked = 0;
   f.service["toolStep"]["invokeTool"] = async () => {
     invoked++;
-    return { ok: true };
+    return { content: JSON.stringify({ok:true}), attachments: [] };
   };
   const r = await f.submit();
   assert.equal(r.state, "invalidOutput");
@@ -264,7 +264,7 @@ test("finish remains available after the ordinary tool budget", async (t) => {
   let invoked = 0;
   f.service["toolStep"]["invokeTool"] = async () => {
     invoked++;
-    return { ok: true };
+    return { content: JSON.stringify({ok:true}), attachments: [] };
   };
   const r = await f.submit();
   assert.equal(r.state, "completed");

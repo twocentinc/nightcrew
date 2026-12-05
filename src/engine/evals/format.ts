@@ -1,4 +1,4 @@
-import { executableSchema } from "../../schemas/tool.js";
+import { executableSchema, toolResultSchema } from "../../schemas/tool.js";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { z } from "zod";
@@ -37,15 +37,7 @@ export const authorMessage = z.strictObject({
 export const toolOverrideSchema = z.strictObject({
   toolID: id.refine((v) => v !== "finish", "finish is runtime-owned"),
   input: jsonObject.optional(),
-  output: z
-    .json()
-    .refine(
-      (value) =>
-        Buffer.byteLength(
-          typeof value === "string" ? value : JSON.stringify(value),
-        ) <= 1048576,
-      "Tool response exceeds 1 MB",
-    ),
+  output: toolResultSchema,
 });
 export const overrideSchema = z.strictObject({
   modelID: agentSchema.shape.modelID.optional(),

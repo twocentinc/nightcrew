@@ -49,7 +49,7 @@ test("schema migration consolidates output constraints without weakening either 
   assert.equal("outputValidation" in next, false);
   assert.equal(agentDraftSchema.safeParse({ ...next, outputValidation: old.outputValidation }).success, false);
   const def = upgradeDefinition({ evalID: "e", agentID: "test", overrides: { temperature: 0.1 }, tools: [{tool: "read", output: {tool: "leave this data alone"}}] });
-  assert.deepEqual(def.tools, [{ toolID: "read", output: {tool: "leave this data alone"} }]);
+  assert.deepEqual(def.tools, [{ toolID: "read", output: {content: JSON.stringify({tool: "leave this data alone"}), attachments: []} }]);
   assert.deepEqual(def.overrides, { sampling: { temperature: 0.1 } });
 });
 test("invalidOutput preserves diagnostics through execution serialization", () => {

@@ -208,7 +208,7 @@ for (const committed of [false, true])
     const records=new RunRecords({storage}),run=await storage.read(${JSON.stringify(record.runID)});
     const tools=new ToolExecution({storage,records,registry:{runTools:()=>[]},context:{atStorageLimit:()=>false}});
     tools.invokeTool=async()=>{await appendFile(home+'/calls','call\\n');
-      ${committed ? "return {ok:true};" : "await writeFile(home+'/ready','');await new Promise(()=>{});"}
+      ${committed ? "return {content:JSON.stringify({ok:true}),attachments:[]};" : "await writeFile(home+'/ready','');await new Promise(()=>{});"}
     };
     await tools.resumeTools(run,run.messages,run.messages.at(-1),false,new AbortController());
     await writeFile(home+'/ready','');setInterval(()=>{},1000);
@@ -580,7 +580,7 @@ test("format-7 migration upgrades configuration snapshots and eval definitions w
   assert.equal(restored.agent.mode, "agentLoop");
   assert.equal("outputValidation" in restored.agent, false);
   const evalRecord = JSON.parse(await readFile(path.join(home, "evals", "test.json"), "utf8"));
-  assert.deepEqual(evalRecord.definition.tools, [{toolID: "read", output: {tool: "unchanged data"}}]);
+  assert.deepEqual(evalRecord.definition.tools, [{toolID: "read", output: {content: JSON.stringify({tool: "unchanged data"}), attachments: []}}]);
   assert.deepEqual(evalRecord.definition.overrides, {sampling: {temperature: 0.2}});
   assert.equal(await readFile(path.join(migrated.backup, "originals", record.runID, "state.json"), "utf8"), bytes);
   assert.equal((await migrateHome(home)).runs, 0);

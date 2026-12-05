@@ -82,8 +82,9 @@ are trusted executables: snapshot identity, bound execution and retain uncertain
 without replay. Schema grading precedes executable grading. Keep example fixtures and
 TypeScript graders beside their agents, and generic engine/CLI tests under `test/`.
 `src/engine/media.ts` owns attachment classification, content validation, and text-only
-compaction descriptions, and opt-in image tool result validation. Executable tools with
-`outputFormat: "image"` return `{content, attachments}`. Other tools keep JSON text results.
+compaction descriptions, and tool result validation. All executable tools return
+`{content, attachments?}` with text content and optional PNG/JPEG attachments.
+There is no output format selector or automatic conversion of arbitrary JSON results.
 It consumes schema types without importing model backends.
 `src/engine/models/runtime.ts` coordinates model admission and residency.
 `server.ts` owns llama.cpp process lifecycle; `client.ts` owns generation and
@@ -148,7 +149,7 @@ behavior without an actual model-specific check.
 Real-model tests live under `test/live/`, outside the default suite. Do not run
 them without explicit authorization for inference.
 
-The public contract is frozen at schema 59; follow
+The public contract is frozen at schema 60; follow
 [the compatibility policy](https://oss.twocents.com/docs/nightcrew/compatibility/).
 Do not remove or rename public commands, tighten accepted inputs, or change
 execution semantics without explicitly reopening the freeze. Schema increments

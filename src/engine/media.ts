@@ -1,5 +1,5 @@
 import { allowsAttachments, type Message } from "../schemas/common.js";
-import { imageToolResultSchema } from "../schemas/tool.js";
+import { toolResultSchema } from "../schemas/tool.js";
 
 export const isImageAttachment = (
   a: Pick<Message["attachments"][number], "mediaType">,
@@ -165,29 +165,26 @@ export const attachmentText = (attachment: Message["attachments"][number]) =>
     ? "[Binary content omitted; do not infer its contents.]"
     : Buffer.from(attachment.dataBase64, "base64").toString("utf8"));
 
-export function imageToolResult(
+export function toolResult(
   output: unknown,
   model?: { kind: "chat" | "audio"; projectorPath?: string | null },
 ): Pick<Message, "content" | "attachments"> {
-  // Engine-generated failures keep their ordinary small JSON shape.
-  if (
-    output && typeof output === "object" && "ok" in output &&
-    output.ok === false && Buffer.byteLength(JSON.stringify(output)) <= 262144
-  ) return { content: JSON.stringify(output), attachments: [] };
   try {
-    const result = imageToolResultSchema.parse(output);
-    if (!model) throw Error("Model unavailable");
-    validateAttachments(
-      [{ ...result, role: "tool" }], model.kind, model.projectorPath,
-    );
+    const result = toolResultSchema.parse(output);
+    if (result.attachments.length) {
+      if (!model) throw Error("Model unavailable");
+      validateAttachments(
+        [{ ...result, role: "tool" }], model.kind, model.projectorPath,
+      );
+    }
     return result;
   } catch {
     return {
       content: JSON.stringify({
         ok: false,
         error: {
-          code: "invalid_image_tool_output",
-          message: "Image tool output must contain text and valid PNG/JPEG attachments within the image limits, and the selected model must support images.",
+          code: "invalid_tool_output",
+          message: "Tool output must contain content text and optional valid PNG/JPEG attachments. Images must fit the attachment limits and require a vision-capable model.",
         },
       }),
       attachments: [],

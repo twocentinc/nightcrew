@@ -23,7 +23,6 @@ export const toolDefinitionSchema = executableSchema
     toolID: id,
     description: z.string().min(1).max(2000),
     parameters: z.record(z.string(), z.json()),
-    outputFormat: z.enum(["json", "image"]).optional(),
 
   })
   .superRefine((value, ctx) => {
@@ -46,10 +45,14 @@ export const toolSummarySchema = z.strictObject({
 });
 export type ToolDefinition = z.infer<typeof toolDefinitionSchema>;
 
-// Opt-in executable output. Image bytes are never serialized into model-visible text.
-export const imageToolResultSchema = z.strictObject({
-  content: z.string().max(262144),
+// Every executable returns this envelope. JSON data belongs in content as text.
+export const toolResultSchema = z.strictObject({
+  content: z.string().max(1048576),
   attachments: z.array(attachmentSchema.extend({
     mediaType: z.enum(["image/png", "image/jpeg"]),
-  })).max(16),
+  })).max(16).default([]),
 });
+
+export function jsonToolResult(value: unknown) {
+  return { content: JSON.stringify(value) ?? "null", attachments: [] };
+}

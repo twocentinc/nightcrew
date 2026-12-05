@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { canonical } from "../../utils/json.js";
-import type { ToolDefinition } from "../../schemas/tool.js";
+import { jsonToolResult, type ToolDefinition } from "../../schemas/tool.js";
 import type { EvalDefinition } from "./format.js";
 export function overrideTool(
   definition: ToolDefinition | undefined,
@@ -8,7 +8,7 @@ export function overrideTool(
   args: string,
   evaluation: EvalDefinition,
 ) {
-  const error = (message: string) => ({
+  const error = (message: string) => jsonToolResult({
     ok: false,
     error: { code: "eval_tool_mismatch", outcome: "not_started", message },
   });

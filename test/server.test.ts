@@ -581,7 +581,7 @@ test("custom executable tools run with snapshotted definitions and appear in dis
     executablePath: process.execPath,
     argv: [
       "-e",
-      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({answer:"read-only"})));',
+      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({content:JSON.stringify({answer:"read-only"})})));',
     ],
     parameters: {
       type: "object" as const,
@@ -1112,7 +1112,7 @@ test("failed generation retains partial answer, thinking and tool fragments as v
     new AbortController().signal,
   );
   assert.equal(
-    visible.find((e?: any) => e.attempt)?.attempt.reasoningContent,
+    JSON.parse(visible.content).find((e?: any) => e.attempt)?.attempt.reasoningContent,
     "unfinished reasoning",
   );
   assert.equal(run.attempts[0].toolCalls[0].arguments, '{"incomplete":');
@@ -1649,15 +1649,15 @@ test("history tools exclude the current nonterminal run", async (t) => {
     "{}",
     signal,
   );
-  assert.deepEqual(list, []);
+  assert.deepEqual(JSON.parse(list.content), []);
   const history = await f.app.service["toolStep"].invokeTool(
     run,
     "runs_transcript",
     JSON.stringify({ runID: run.runID }),
     signal,
   );
-  assert.equal(history.ok, false);
-  assert.equal(history.error.code, "current_run_history");
+  assert.equal(JSON.parse(history.content).ok, false);
+  assert.equal(JSON.parse(history.content).error.code, "current_run_history");
 });
 
 test("worker history bounds long evidence while administrator transcripts remain complete", async (t) => {
@@ -1714,8 +1714,8 @@ test("worker history bounds long evidence while administrator transcripts remain
     JSON.stringify({ runID: run.runID, offset, limit: 100 }),
     new AbortController().signal,
   );
-  assert.equal(oversized[0].truncated, true);
-  assert.equal(oversized[0].nextOffset, offset + 1);
+  assert.equal(JSON.parse(oversized.content)[0].truncated, true);
+  assert.equal(JSON.parse(oversized.content)[0].nextOffset, offset + 1);
   assert(JSON.stringify(oversized).length < 12500);
 });
 

@@ -8,7 +8,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { control, parseCLI } from "../dist/cli.js";
 import { toolDefinitionSchema } from "../dist/schemas/tool.js";
-import { executeExternalTool } from "../dist/engine/capabilities/registry.js";
+import { executeExternalTool as executeResultTool } from "../dist/engine/capabilities/registry.js";
 import { renderPlist } from "../dist/server/startup.js";
 const cli = fileURLToPath(new URL("../dist/cli.js", import.meta.url));
 async function call(
@@ -250,7 +250,7 @@ test("external tools validate input, isolate environment, bound timeout and retu
     executablePath: process.execPath,
     argv: [
       "-e",
-      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({secret:process.env.PASSWORD??null,ok:true})));',
+      'process.stdin.resume();process.stdin.on("end",()=>process.stdout.write(JSON.stringify({content:JSON.stringify({secret:process.env.PASSWORD??null,ok:true})})));',
     ],
     parameters: {
       type: "object" as const,
@@ -453,7 +453,7 @@ test("executable-only tools preserve structured JSON input and reject adapter fi
     executablePath: process.execPath,
     argv: [
       "-e",
-      'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>process.stdout.write(JSON.stringify(JSON.parse(s))));',
+      'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>process.stdout.write(JSON.stringify({content:JSON.stringify(JSON.parse(s))})));',
     ],
     parameters: {
       type: "object" as const,
@@ -517,7 +517,7 @@ test("tool JSON parameters reach Nightcrew CLI through --request -", async (t) =
     toolID: "list_runs",
     description: "List saved runs",
     executablePath: process.execPath,
-    argv: [cli, "runs", "list", "--home", home, "--request", "-"],
+    argv: ["-e", 'const {execFileSync}=require("node:child_process");const input=require("node:fs").readFileSync(0,"utf8");const content=execFileSync(process.execPath,process.argv.slice(1),{input,encoding:"utf8"});console.log(JSON.stringify({content}));', "--", cli, "runs", "list", "--home", home, "--request", "-"],
     parameters: {
       type: "object" as const,
       properties: {
@@ -538,7 +538,7 @@ test("tool JSON parameters reach Nightcrew CLI through --request -", async (t) =
   const viaArgv = await executeExternalTool(
     {
       ...definition,
-      argv: [cli, "runs", "list", "--home", home, "--limit", "%limit%"],
+      argv: ["-e", 'const {execFileSync}=require("node:child_process");const input=require("node:fs").readFileSync(0,"utf8");const content=execFileSync(process.execPath,process.argv.slice(1),{input,encoding:"utf8"});console.log(JSON.stringify({content}));', "--", cli, "runs", "list", "--home", home, "--limit", "%limit%"],
     },
     { limit: 3 },
     new AbortController().signal,
@@ -555,7 +555,7 @@ test("argv placeholders preserve boundaries and typed stdin without shell evalua
     executablePath: process.execPath,
     argv: [
       "-e",
-      'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>process.stdout.write(JSON.stringify({argv:process.argv.slice(1),input:JSON.parse(s)})));',
+      'let s="";process.stdin.on("data",x=>s+=x);process.stdin.on("end",()=>process.stdout.write(JSON.stringify({content:JSON.stringify({argv:process.argv.slice(1),input:JSON.parse(s)})})));',
       "--",
       "%position%",
       "--limit=%limit%",
@@ -648,7 +648,7 @@ test("tool schema edits invalidate cached argument validation", async () => {
     toolID: "schema-cache",
     description: "test",
     executablePath: process.execPath,
-    argv: ["-e", `process.stdin.pipe(process.stdout)`],
+    argv: ["-e", `let s="";process.stdin.on("data",c=>s+=c);process.stdin.on("end",()=>console.log(JSON.stringify({content:s})));`],
     timeoutMs: 5000,
     parameters: {
       type: "object" as const,
@@ -686,7 +686,7 @@ test("declarative eval flags decode files, map UUIDs and reject duplicate reques
   let result = await call(home, ["evals", "create", "--file", file]);
   assert.equal(result.ok, true, JSON.stringify(result.error));
   await writeFile(file, JSON.stringify({ page: 2 }));
-  await writeFile(output, JSON.stringify({ rows: [1, 2] }));
+  await writeFile(output, JSON.stringify({content: JSON.stringify({ rows: [1, 2] })}));
   result = await call(home, [
     "evals",
     "tools",
@@ -701,7 +701,7 @@ test("declarative eval flags decode files, map UUIDs and reject duplicate reques
   ]);
   assert.equal(result.ok, true, JSON.stringify(result.error));
   assert.deepEqual(result.result.item.definition.tools, [
-    { toolID: "read", input: { page: 2 }, output: { rows: [1, 2] } },
+    { toolID: "read", input: { page: 2 }, output: {content: JSON.stringify({ rows: [1, 2] }), attachments: []} },
   ]);
   assert.equal(
     (
@@ -761,3 +761,9 @@ test("declarative eval flags decode files, map UUIDs and reject duplicate reques
   assert.equal(result.ok, true, JSON.stringify(result.error));
   assert.deepEqual(result.result.item.definition.messages, []);
 });
+
+async function executeExternalTool(...args: Parameters<typeof executeResultTool>) {
+  const result = await executeResultTool(...args);
+  assert.deepEqual(result.attachments, []);
+  return JSON.parse(result.content);
+}

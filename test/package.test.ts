@@ -118,7 +118,7 @@ test(
           // Invalid IDs fail before reading runtime data. This also proves the
           // copied TypeScript entrypoints execute through macOS /var symlinks.
           assert.equal(
-            invoke("inspect.ts", [], { action: "invalid" }).ok,
+            JSON.parse(invoke("inspect.ts", [], { action: "invalid" }).content).ok,
             false,
           );
 

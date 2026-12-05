@@ -183,7 +183,7 @@ async function main() {
   }
 }
 main()
-  .then((result) => process.stdout.write(JSON.stringify(result) + "\n"))
+  .then((result) => process.stdout.write(JSON.stringify({content: JSON.stringify(result)}) + "\n"))
   .catch((error) => {
     process.stderr.write(
       (error instanceof Error ? error.message : "Tool failed") + "\n",
