@@ -436,6 +436,11 @@ test("compaction projects evidence without thinking or base64 and preserves orig
             mediaType: "audio/wav" as const,
             dataBase64: "AQID",
           },
+          {
+            name: "photo.png",
+            mediaType: "image/png" as const,
+            dataBase64: "aW1hZ2Utc2VjcmV0",
+          },
         ],
         toolCalls: [],
         toolCallID: null,
@@ -457,6 +462,8 @@ test("compaction projects evidence without thinking or base64 and preserves orig
   assert.match(request.messages[0].content, /Binary content omitted/);
   assert(!JSON.stringify(request).includes("invented date"));
   assert(!JSON.stringify(request).includes("AQID"));
+  assert(!JSON.stringify(request).includes("image-secret"));
+  assert(!JSON.stringify(request).includes("aW1hZ2Utc2VjcmV0"));
   assert.deepEqual(request.messages[0].attachments, []);
   assert.deepEqual(run, before);
 });
@@ -581,7 +588,9 @@ test("compaction retains per-turn output constraints when replacing context", as
       agentVersion: a.revision,
       changes: {
         finishSchema: {
-          type: "object", properties: { answer: { type: "string" } }, required: ["answer"],
+          type: "object",
+          properties: { answer: { type: "string" } },
+          required: ["answer"],
         },
       },
     },
@@ -595,7 +604,9 @@ test("compaction retains per-turn output constraints when replacing context", as
     generated.push(input);
     return {
       text: "",
-      toolCalls: [{callID:"finish",name:"finish",arguments:'{"answer":"done"}'}],
+      toolCalls: [
+        { callID: "finish", name: "finish", arguments: '{"answer":"done"}' },
+      ],
       usage: { inputTokens: 1, outputTokens: 1 },
     };
   };

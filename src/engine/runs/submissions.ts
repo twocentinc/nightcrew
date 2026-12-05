@@ -1,3 +1,4 @@
+import { validateAttachments } from "../media.js";
 import {
   type EvalDefinition,
   type evalRunStateSchema,
@@ -9,7 +10,6 @@ import { triggerSourceSchema } from "../../schemas/agent.js";
 import {
   now,
   terminal,
-  validateAttachments,
   type UserMessage,
 } from "../../schemas/common.js";
 import { type Run } from "../../schemas/run.js";
@@ -64,7 +64,7 @@ export class Runs {
         (m) => m.modelID === modelID,
       ) ?? fail("unknown_model");
     try {
-      validateAttachments([{ ...message, role: "user" }], model.kind);
+      validateAttachments([{ ...message, role: "user" }], model.kind, model.projectorPath);
     } catch {
       fail("invalid_attachments");
     }

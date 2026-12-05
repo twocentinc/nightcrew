@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  isImageAttachment,
+  validateAttachments,
+} from "../media.js";
 import { NightcrewError } from "../protocol.js";
 import type { ModelCache } from "./cache.js";
 import type { LlamaRuntime } from "./runtime.js";
@@ -39,14 +43,44 @@ export class ModelClient {
   ) {
     return messages.map((m) => ({
       role: m.role,
-      content:
-        m.content +
-        m.attachments
-          .map(
-            (a) =>
-              `\n\nAttachment ${JSON.stringify(a.name)} (${a.mediaType}):\n${Buffer.from(a.dataBase64, "base64").toString("utf8")}`,
-          )
-          .join(""),
+      content: m.attachments.some(isImageAttachment)
+        ? [
+            { type: "text", text: m.content },
+            ...m.attachments.flatMap(
+              (
+                a,
+              ): Array<
+                | { type: "text"; text: string }
+                | { type: "image_url"; image_url: { url: string } }
+              > =>
+                isImageAttachment(a)
+                  ? [
+                      {
+                        type: "text",
+                        text: `Attachment ${JSON.stringify(a.name)} (${a.mediaType}):`,
+                      },
+                      {
+                        type: "image_url",
+                        image_url: {
+                          url: `data:${a.mediaType};base64,${a.dataBase64}`,
+                        },
+                      },
+                    ]
+                  : [
+                      {
+                        type: "text",
+                        text: `\n\nAttachment ${JSON.stringify(a.name)} (${a.mediaType}):\n${Buffer.from(a.dataBase64, "base64").toString("utf8")}`,
+                      },
+                    ],
+            ),
+          ]
+        : m.content +
+          m.attachments
+            .map(
+              (a) =>
+                `\n\nAttachment ${JSON.stringify(a.name)} (${a.mediaType}):\n${Buffer.from(a.dataBase64, "base64").toString("utf8")}`,
+            )
+            .join(""),
       ...(m.toolCalls.length
         ? {
             tool_calls: m.toolCalls.map((c) => ({
@@ -69,6 +103,16 @@ export class ModelClient {
       [...this.ports.main.used.values()].some((m) => m !== input.modelID)
     )
       throw Error("Runtime busy");
+    const selectedModel = this.ports.main
+      .config()
+      .models.find((m) => m.modelID === input.modelID);
+    if (!selectedModel) throw new Error("Unknown model");
+    if (input.messages.some((m) => m.attachments.some(isImageAttachment)))
+      validateAttachments(
+        input.messages,
+        selectedModel.kind,
+        selectedModel.projectorPath,
+      );
     this.ports.main.used.set(input.slotID, input.modelID);
     clearTimeout(this.ports.main.idleTimer);
     try {
@@ -106,6 +150,30 @@ export class ModelClient {
         }
         return response.json();
       };
+      if (input.messages.some((m) => m.attachments.some(isImageAttachment))) {
+        // /tokenize counts only text. This endpoint includes actual image tokens.
+        // Fail explicitly on older servers rather than silently undercounting.
+        const counted = z
+          .object({ input_tokens: z.number().int().nonnegative() })
+          .parse(
+            await post("/v1/chat/completions/input_tokens", {
+              messages: this.formatMessages(input.messages),
+              tools: input.tools.map((t) => ({
+                type: "function",
+                function: t,
+              })),
+              ...(input.parallelToolCalls === undefined
+                ? {}
+                : { parallel_tool_calls: input.parallelToolCalls }),
+              add_generation_prompt: !input.continueFinalMessage,
+              ...(input.continueFinalMessage
+                ? { continue_final_message: "content" }
+                : {}),
+              chat_template_kwargs: { enable_thinking: input.thinking ?? true },
+            }),
+          );
+        return counted.input_tokens;
+      }
       const template = z.object({ prompt: z.string() }).parse(
         await post("/apply-template", {
           messages: this.formatMessages(input.messages),
@@ -156,6 +224,16 @@ export class ModelClient {
         "runtime.busy",
         "Requested model or slot is busy",
         9,
+      );
+    const selectedModel = this.ports.main
+      .config()
+      .models.find((m) => m.modelID === input.modelID);
+    if (!selectedModel) throw new Error("Unknown model");
+    if (input.messages.some((m) => m.attachments.some(isImageAttachment)))
+      validateAttachments(
+        input.messages,
+        selectedModel.kind,
+        selectedModel.projectorPath,
       );
     this.ports.main.used.set(input.slotID, input.modelID);
     clearTimeout(this.ports.main.idleTimer);

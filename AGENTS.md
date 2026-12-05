@@ -81,6 +81,8 @@ must not fall through to real execution; delivery hooks are suppressed. Graders
 are trusted executables: snapshot identity, bound execution and retain uncertain outcomes
 without replay. Schema grading precedes executable grading. Keep example fixtures and
 TypeScript graders beside their agents, and generic engine/CLI tests under `test/`.
+`src/engine/media.ts` owns attachment classification, content validation, and text-only
+compaction descriptions. It consumes schema types without importing model backends.
 `src/engine/models/runtime.ts` coordinates model admission and residency.
 `server.ts` owns llama.cpp process lifecycle; `client.ts` owns generation and
 tokenization; `stream.ts` decodes streamed responses; `cache.ts` owns slot
@@ -144,7 +146,7 @@ behavior without an actual model-specific check.
 Real-model tests live under `test/live/`, outside the default suite. Do not run
 them without explicit authorization for inference.
 
-The public contract is frozen at schema 57; follow
+The public contract is frozen at schema 58; follow
 [the compatibility policy](https://oss.twocents.com/docs/nightcrew/compatibility/).
 Do not remove or rename public commands, tighten accepted inputs, or change
 execution semantics without explicitly reopening the freeze. Schema increments

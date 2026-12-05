@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { type Message } from "../../schemas/common.js";
+import { isImageAttachment } from "../media.js";
 import { type Event } from "../../schemas/event.js";
 import { executeModelTool } from "../capabilities/registry.js";
 import { withSkillCatalog } from "../capabilities/skills.js";
@@ -40,23 +41,36 @@ export class InstantRunner {
       );
       const usage = { inputTokens: 0, outputTokens: 0 };
       for (let turn = 0; turn < 16; turn++) {
+        const input = {
+          ...c.input,
+          slotID,
+          messages,
+          tools: [
+            ...c.input.tools,
+            {
+              name: tool.toolID,
+              description: tool.description,
+              parameters: tool.parameters,
+            },
+          ],
+          thinking: [...c.input.messages]
+            .reverse()
+            .find((m) => m.role === "user")?.thinking,
+        };
+        if (messages.some((m) => m.attachments.some(isImageAttachment))) {
+          const runtime = this.ports.dependencies.runtime;
+          if (!runtime.countTokens)
+            throw Error("Image token counting unavailable");
+          const tokens = await runtime.countTokens(input, controller.signal);
+          const capacity =
+            this.ports.dependencies.storage.store.config.models.find(
+              (m) => m.modelID === input.modelID,
+            )!.contextTokens;
+          if (tokens + input.maxOutputTokens > capacity)
+            throw Error("Image request exceeds model context");
+        }
         const result = await this.ports.dependencies.runtime.generate(
-          {
-            ...c.input,
-            slotID,
-            messages,
-            tools: [
-              ...c.input.tools,
-              {
-                name: tool.toolID,
-                description: tool.description,
-                parameters: tool.parameters,
-              },
-            ],
-            thinking: [...c.input.messages]
-              .reverse()
-              .find((m) => m.role === "user")?.thinking,
-          },
+          input,
           controller.signal,
           this.ports.dependencies.inference.deltas(c.requestID),
         );

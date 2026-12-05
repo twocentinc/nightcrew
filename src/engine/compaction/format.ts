@@ -1,3 +1,4 @@
+import { attachmentText } from "../media.js";
 import { executableSchema } from "../../schemas/tool.js";
 import { z } from "zod";
 import type { Message } from "../../schemas/common.js";
@@ -157,17 +158,7 @@ export function compactionRequest(run: Run): CompactionRequest {
     ).messages.map((m) => ({
       messageID: m.messageID,
       role: m.role,
-      content:
-        m.content +
-        m.attachments
-          .map(
-            (a) =>
-              `\n\nAttachment ${JSON.stringify(a.name)} (${a.mediaType}):\n` +
-              (a.mediaType === "audio/wav"
-                ? "[Binary content omitted; do not infer its contents.]"
-                : Buffer.from(a.dataBase64, "base64").toString("utf8")),
-          )
-          .join(""),
+      content: m.content + m.attachments.map(attachmentText).join(""),
       attachments: [],
       toolCalls: m.toolCalls.map((call) => ({ ...call })),
       toolCallID: m.toolCallID,

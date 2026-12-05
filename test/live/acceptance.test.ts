@@ -13,7 +13,7 @@ import {
   samplePresence,
 } from "../../dist/engine/models/runtime.js";
 import { storeSchema } from "../../dist/schemas/config.js";
-import { validateAttachments } from "../../dist/schemas/common.js";
+import { validateAttachments } from "../../dist/engine/media.js";
 import { tokenHash } from "../../dist/storage/config.js";
 
 test(
