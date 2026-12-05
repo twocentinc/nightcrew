@@ -2,7 +2,7 @@ import { z } from "zod";
 import {
   isImageAttachment,
   validateAttachments,
-} from "../../schemas/common.js";
+} from "../media.js";
 import { NightcrewError } from "../protocol.js";
 import type { ModelCache } from "./cache.js";
 import type { LlamaRuntime } from "./runtime.js";

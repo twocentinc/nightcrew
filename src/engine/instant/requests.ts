@@ -1,9 +1,9 @@
+import { validateAttachments } from "../media.js";
 import { randomUUID } from "node:crypto";
 import { type Skill } from "../../schemas/agent.js";
 import {
   now,
   terminal,
-  validateAttachments,
   type ChatInput,
   type Message,
 } from "../../schemas/common.js";

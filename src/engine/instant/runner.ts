@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { isImageAttachment, type Message } from "../../schemas/common.js";
+import { type Message } from "../../schemas/common.js";
+import { isImageAttachment } from "../media.js";
 import { type Event } from "../../schemas/event.js";
 import { executeModelTool } from "../capabilities/registry.js";
 import { withSkillCatalog } from "../capabilities/skills.js";

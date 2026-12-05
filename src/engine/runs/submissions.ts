@@ -1,3 +1,4 @@
+import { validateAttachments } from "../media.js";
 import {
   type EvalDefinition,
   type evalRunStateSchema,
@@ -9,7 +10,6 @@ import { triggerSourceSchema } from "../../schemas/agent.js";
 import {
   now,
   terminal,
-  validateAttachments,
   type UserMessage,
 } from "../../schemas/common.js";
 import { type Run } from "../../schemas/run.js";

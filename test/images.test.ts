@@ -1,11 +1,10 @@
+import { validateAttachments, validateImage } from "../dist/engine/media.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { deflateSync } from "node:zlib";
 import {
   attachmentSchema,
   messageSchema,
-  validateAttachments,
-  validateImage,
 } from "../dist/schemas/common.js";
 import { ModelClient } from "../dist/engine/models/client.js";
 
