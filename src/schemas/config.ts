@@ -48,6 +48,14 @@ export function validateConfig(store: Store) {
     triggers.some((t) => !agents.some((a) => a.agentID === t.agentID))
   )
     throw new Error("Invalid trigger agent reference or duplicate identity");
+  for (const trigger of triggers) {
+    if (!trigger.startingTool) continue;
+    const agent = agents.find((a) => a.agentID === trigger.agentID)!;
+    if (agent.mode !== "agentLoop" ||
+        !agent.toolIDs.includes(trigger.startingTool.toolID) ||
+        trigger.startingTool.toolID === "finish")
+      throw new Error("Starting tool must be an allowed tool of an agent-loop agent");
+  }
   for (const xs of [
     config.hooks.map((h) => h.hookID),
     config.models.map((x) => x.modelID),

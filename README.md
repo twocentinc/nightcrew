@@ -40,7 +40,7 @@ the runnable agents included with Nightcrew.
 
 ## Development
 
-Current contract: Nightcrew **1.0.0**, protocol **1**, schema **60**.
+Current contract: Nightcrew **1.1.0**, protocol **1**, schema **61**.
 
 Version 1.0 requires executable tools and eval overrides to return
 `{content, attachments?}`. Put text or serialized JSON in `content` and optional

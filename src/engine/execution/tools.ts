@@ -23,6 +23,35 @@ interface Dependencies {
 }
 export class ToolExecution {
   constructor(private readonly ports: Dependencies) {}
+  async prepareStartingTool(r: Run) {
+    // Match the admitted turn, not the latest mutable trigger configuration.
+    // Coalesced occurrences share one launch and one initial tool invocation.
+    const source = [r.triggerSource, ...r.triggerHistory].find((source) =>
+      source?.occurrences.some((occurrence) => occurrence.occurrenceID === r.turnID),
+    );
+    const startingTool = source?.definition.startingTool;
+    if (!startingTool) return;
+    const turnMessages = r.messages.slice(
+      r.messages.map((message) => message.role).lastIndexOf("user") + 1,
+    );
+    if (turnMessages.some((message) => message.role === "assistant")) return;
+    const message: Message = {
+      messageID: randomUUID(),
+      role: "assistant",
+      content: "",
+      attachments: [],
+      toolCalls: [{
+        callID: randomUUID(),
+        name: startingTool.toolID,
+        arguments: JSON.stringify(startingTool.arguments),
+      }],
+      toolCallID: null,
+    };
+    r.messages.push(message);
+    this.ports.records.event(r, "message", { messageID: message.messageID });
+    // Persist intent before the normal tool runner records and executes it.
+    await this.ports.storage.exclusive(() => this.ports.records.save(r));
+  }
   async invokeTool(r: Run, name: string, args: string, signal: AbortSignal) {
     if (
       r.agent.finishSchema &&

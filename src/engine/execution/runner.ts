@@ -20,7 +20,7 @@ interface Dependencies {
     ResponseRecorder,
     "responseContinuation" | "recordOutput"
   >;
-  readonly tools: Pick<ToolExecution, "resumeTools">;
+  readonly tools: Pick<ToolExecution, "prepareStartingTool" | "resumeTools">;
   readonly completion: Pick<
     Completion,
     "validateFinal" | "settleInterrupted" | "finishRun"
@@ -90,6 +90,7 @@ export class Runner {
           this.ports.context.pauseForStorage(r);
           break;
         }
+        await this.ports.tools.prepareStartingTool(r);
         // Resume committed tool calls before requesting another model response.
         const currentMessages = r.messages.slice(
           r.messages.map((m) => m.role).lastIndexOf("user") + 1,

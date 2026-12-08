@@ -1777,6 +1777,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -4214,6 +4245,36 @@
                                     }
                                   ]
                                 },
+                                "startingTool": {
+                                  "anyOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "arguments": {
+                                          "additionalProperties": {
+                                            "$ref": "#/$defs/__schema2"
+                                          },
+                                          "propertyNames": {
+                                            "type": "string"
+                                          },
+                                          "type": "object"
+                                        },
+                                        "toolID": {
+                                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "toolID",
+                                        "arguments"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
                                 "triggerID": {
                                   "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                                   "type": "string"
@@ -4300,7 +4361,7 @@
                           },
                           "parameters": {
                             "additionalProperties": {
-                              "$ref": "#/$defs/__schema2"
+                              "$ref": "#/$defs/__schema3"
                             },
                             "propertyNames": {
                               "type": "string"
@@ -4644,6 +4705,36 @@
                                   "timezone"
                                 ],
                                 "type": "object"
+                              }
+                            ]
+                          },
+                          "startingTool": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "arguments": {
+                                    "additionalProperties": {
+                                      "$ref": "#/$defs/__schema2"
+                                    },
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "type": "object"
+                                  },
+                                  "toolID": {
+                                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "toolID",
+                                  "arguments"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
                               }
                             ]
                           },
@@ -9001,6 +9092,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -11438,6 +11560,36 @@
                                     }
                                   ]
                                 },
+                                "startingTool": {
+                                  "anyOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "arguments": {
+                                          "additionalProperties": {
+                                            "$ref": "#/$defs/__schema2"
+                                          },
+                                          "propertyNames": {
+                                            "type": "string"
+                                          },
+                                          "type": "object"
+                                        },
+                                        "toolID": {
+                                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "toolID",
+                                        "arguments"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
                                 "triggerID": {
                                   "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                                   "type": "string"
@@ -11524,7 +11676,7 @@
                           },
                           "parameters": {
                             "additionalProperties": {
-                              "$ref": "#/$defs/__schema2"
+                              "$ref": "#/$defs/__schema3"
                             },
                             "propertyNames": {
                               "type": "string"
@@ -11868,6 +12020,36 @@
                                   "timezone"
                                 ],
                                 "type": "object"
+                              }
+                            ]
+                          },
+                          "startingTool": {
+                            "anyOf": [
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "arguments": {
+                                    "additionalProperties": {
+                                      "$ref": "#/$defs/__schema2"
+                                    },
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "type": "object"
+                                  },
+                                  "toolID": {
+                                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "toolID",
+                                  "arguments"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "type": "null"
                               }
                             ]
                           },
@@ -19408,6 +19590,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -21818,6 +22031,36 @@
                                 }
                               ]
                             },
+                            "startingTool": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "arguments": {
+                                      "additionalProperties": {
+                                        "$ref": "#/$defs/__schema2"
+                                      },
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "type": "object"
+                                    },
+                                    "toolID": {
+                                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "toolID",
+                                    "arguments"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "triggerID": {
                               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                               "type": "string"
@@ -21904,7 +22147,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema3"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -22248,6 +22491,36 @@
                               "timezone"
                             ],
                             "type": "object"
+                          }
+                        ]
+                      },
+                      "startingTool": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "arguments": {
+                                "additionalProperties": {
+                                  "$ref": "#/$defs/__schema2"
+                                },
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "type": "object"
+                              },
+                              "toolID": {
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "toolID",
+                              "arguments"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
                           }
                         ]
                       },
@@ -22971,6 +23244,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -25384,6 +25688,36 @@
                                 }
                               ]
                             },
+                            "startingTool": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "arguments": {
+                                      "additionalProperties": {
+                                        "$ref": "#/$defs/__schema2"
+                                      },
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "type": "object"
+                                    },
+                                    "toolID": {
+                                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "toolID",
+                                    "arguments"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "triggerID": {
                               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                               "type": "string"
@@ -25470,7 +25804,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema3"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -25814,6 +26148,36 @@
                               "timezone"
                             ],
                             "type": "object"
+                          }
+                        ]
+                      },
+                      "startingTool": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "arguments": {
+                                "additionalProperties": {
+                                  "$ref": "#/$defs/__schema2"
+                                },
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "type": "object"
+                              },
+                              "toolID": {
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "toolID",
+                              "arguments"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
                           }
                         ]
                       },
@@ -26205,6 +26569,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema3": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -28618,6 +29013,36 @@
                                 }
                               ]
                             },
+                            "startingTool": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "arguments": {
+                                      "additionalProperties": {
+                                        "$ref": "#/$defs/__schema2"
+                                      },
+                                      "propertyNames": {
+                                        "type": "string"
+                                      },
+                                      "type": "object"
+                                    },
+                                    "toolID": {
+                                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "toolID",
+                                    "arguments"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
                             "triggerID": {
                               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                               "type": "string"
@@ -28704,7 +29129,7 @@
                       },
                       "parameters": {
                         "additionalProperties": {
-                          "$ref": "#/$defs/__schema2"
+                          "$ref": "#/$defs/__schema3"
                         },
                         "propertyNames": {
                           "type": "string"
@@ -29048,6 +29473,36 @@
                               "timezone"
                             ],
                             "type": "object"
+                          }
+                        ]
+                      },
+                      "startingTool": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "arguments": {
+                                "additionalProperties": {
+                                  "$ref": "#/$defs/__schema2"
+                                },
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "type": "object"
+                              },
+                              "toolID": {
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "toolID",
+                              "arguments"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
                           }
                         ]
                       },
@@ -39286,6 +39741,37 @@
             "type": "object"
           }
         ]
+      },
+      "__schema1": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
       }
     },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -40399,6 +40885,36 @@
                               "timezone"
                             ],
                             "type": "object"
+                          }
+                        ]
+                      },
+                      "startingTool": {
+                        "anyOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "arguments": {
+                                "additionalProperties": {
+                                  "$ref": "#/$defs/__schema1"
+                                },
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "type": "object"
+                              },
+                              "toolID": {
+                                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "toolID",
+                              "arguments"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "type": "null"
                           }
                         ]
                       },
@@ -41819,6 +42335,39 @@
     "type": "object"
   },
   "triggers.create.request": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -41963,6 +42512,36 @@
               }
             ]
           },
+          "startingTool": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
+                  "toolID": {
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "toolID",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "triggerID": {
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
             "type": "string"
@@ -41983,6 +42562,39 @@
     "type": "object"
   },
   "triggers.create.result": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -42148,6 +42760,36 @@
                   }
                 ]
               },
+              "startingTool": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "arguments": {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/__schema0"
+                        },
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "toolID": {
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "toolID",
+                      "arguments"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "triggerID": {
                 "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
                 "type": "string"
@@ -42192,6 +42834,39 @@
     "type": "object"
   },
   "triggers.delete.result": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -42354,6 +43029,36 @@
                       "timezone"
                     ],
                     "type": "object"
+                  }
+                ]
+              },
+              "startingTool": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "arguments": {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/__schema0"
+                        },
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "toolID": {
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "toolID",
+                      "arguments"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
                   }
                 ]
               },
@@ -42497,6 +43202,39 @@
     "type": "object"
   },
   "triggers.get.result": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -42672,6 +43410,36 @@
               }
             ]
           },
+          "startingTool": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
+                  "toolID": {
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "toolID",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "triggerID": {
             "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
             "type": "string"
@@ -42713,6 +43481,39 @@
     "type": "object"
   },
   "triggers.list.result": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -42889,6 +43690,36 @@
                 }
               ]
             },
+            "startingTool": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "arguments": {
+                      "additionalProperties": {
+                        "$ref": "#/$defs/__schema0"
+                      },
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "type": "object"
+                    },
+                    "toolID": {
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "toolID",
+                    "arguments"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "triggerID": {
               "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
               "type": "string"
@@ -42926,6 +43757,39 @@
     "type": "object"
   },
   "triggers.update.request": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -43063,6 +43927,36 @@
                 "type": "object"
               }
             ]
+          },
+          "startingTool": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "arguments": {
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
+                  "toolID": {
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "toolID",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object"
@@ -43074,6 +43968,39 @@
     "type": "object"
   },
   "triggers.update.result": {
+    "$defs": {
+      "__schema0": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          },
+          {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "additionalProperties": false,
     "properties": {
@@ -43236,6 +44163,36 @@
                       "timezone"
                     ],
                     "type": "object"
+                  }
+                ]
+              },
+              "startingTool": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "arguments": {
+                        "additionalProperties": {
+                          "$ref": "#/$defs/__schema0"
+                        },
+                        "propertyNames": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "toolID": {
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "toolID",
+                      "arguments"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
                   }
                 ]
               },

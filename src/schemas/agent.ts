@@ -165,6 +165,13 @@ export const triggerDraftSchema = z.strictObject({
   message: userMessageSchema
     .omit({ messageID: true })
     .default({ content: "", attachments: [] }),
+  startingTool: z.strictObject({
+    toolID,
+    arguments: z.record(z.string(), z.json()).refine(
+      (value) => JSON.stringify(value).length <= 64000,
+      "Starting tool arguments must fit the tool-call argument limit",
+    ),
+  }).nullable().optional(),
   queuePolicy: z.enum(["skip", "enqueue", "coalesce"]).default("skip"),
 });
 export const triggerSchema = triggerDraftSchema.extend({
