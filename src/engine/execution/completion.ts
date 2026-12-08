@@ -22,12 +22,18 @@ export class Completion {
     lastAssistant: Message | undefined,
     continuation: Attempt[],
   ) {
+    // Audio can successfully contain no recognized speech.
+    const emptyAudioCompletion =
+      r.agent.mode === "singleTurn" &&
+      this.ports.storage.store.config.models.find(
+        (model) => model.modelID === r.agent.modelID,
+      )?.kind === "audio";
     if (
       !r.agent.finishSchema &&
       lastAssistant &&
       !continuation.length &&
       !lastAssistant.toolCalls.length &&
-      lastAssistant.content.trim()
+      (lastAssistant.content.trim() || emptyAudioCompletion)
     ) {
       r.state = "completed";
       r.result = lastAssistant.content;

@@ -20,7 +20,11 @@ const chat = (m = message()) => ({
   modelID: "qwen",
   messages: [{ ...m, role: "user" as const, toolCalls: [], toolCallID: null }],
 });
-async function fixture(t: import("node:test").TestContext, generate?: any) {
+async function fixture(
+  t: import("node:test").TestContext,
+  generate?: any,
+  modelKind: "chat" | "audio" = "chat",
+) {
   const home = await mkdtemp(path.join(tmpdir(), "nightcrew-test-"));
   const initial = {
     version: 5,
@@ -34,7 +38,7 @@ async function fixture(t: import("node:test").TestContext, generate?: any) {
         {
           contextTokens: 1024,
           modelID: "qwen",
-          kind: "chat" as const,
+          kind: modelKind,
           weightsPath: "/unused/test.gguf",
           projectorPath: null,
           idleUnloadMs: 1000,
@@ -1813,6 +1817,53 @@ test("tool budget rejects excess batch calls and requests a tool-free final answ
     "tool_budget_exhausted",
   );
   assert.equal(JSON.parse(results[1].content).error.outcome, "not_started");
+});
+
+test("single-turn audio completes an empty transcription without retrying", async (t) => {
+  const wav = Buffer.alloc(46);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(38, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(16000, 24);
+  wav.writeUInt32LE(32000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(2, 40);
+  let turns = 0;
+  const f = await fixture(t, async () => {
+    turns++;
+    return {
+      text: "",
+      toolCalls: [],
+      usage: { inputTokens: 1, outputTokens: 0 },
+    };
+  }, "audio");
+  f.state.away = true;
+  await f.app.service["dispatch"].tick();
+  const submitted = await f.request("POST", "/v1/agents/researcher/runs", {
+    message: {
+      ...message("Transcribe."),
+      attachments: [{
+        name: "test.wav",
+        mediaType: "audio/wav",
+        dataBase64: wav.toString("base64"),
+      }],
+    },
+  });
+  assert.equal(submitted.status, 202, JSON.stringify(submitted.body));
+  const run = await until(async () => {
+    const r = await f.app.service.storage.read(submitted.body.runID);
+    return ["completed", "failed"].includes(r.state) && r;
+  });
+  assert.equal(run.state, "completed");
+  assert.equal(run.result, "");
+  assert.equal(turns, 1);
+  await f.restart();
+  assert.equal((await f.app.service.storage.read(run.runID)).result, "");
 });
 
 for (const emptyAgain of [false, true])
