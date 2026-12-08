@@ -153,7 +153,7 @@ The default npm test command explicitly selects the ordinary test groups.
 Real-model tests live under `test/live/`, outside the default suite. Do not run
 them without explicit authorization for inference.
 
-The public contract is frozen at schema 60; follow
+The public contract is frozen at schema 61; follow
 [the compatibility policy](https://oss.twocents.com/docs/nightcrew/compatibility/).
 Do not remove or rename public commands, tighten accepted inputs, or change
 execution semantics without explicitly reopening the freeze. Schema increments

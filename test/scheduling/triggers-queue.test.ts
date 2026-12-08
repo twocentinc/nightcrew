@@ -393,3 +393,117 @@ test("cron syntax and calendar validation follow cron-parser", () => {
     "2026-01-01T03:15:00.000Z",
   );
 });
+
+async function dataTrigger(t: import("node:test").TestContext, persistent = false) {
+  const f = await fixture(t);
+  await f.invoke("tools create", undefined, { tool: {
+    toolID: "read_data", description: "Read fixture data",
+    parameters: { type: "object", properties: { value: { type: "string" } }, required: ["value"], additionalProperties: false },
+    executablePath: process.execPath,
+    argv: ["-e", "let s='';process.stdin.on('data',c=>s+=c);process.stdin.on('end',()=>process.stdout.write(JSON.stringify({content:'data: '+JSON.parse(s).value})));"],
+    timeoutMs: 5000,
+  } });
+  const agent = (await f.invoke("agents get", "reviewer")).item;
+  await f.invoke("agents update", "reviewer", {
+    agentVersion: agent.agentVersion,
+    changes: { mode: "agentLoop", toolIDs: ["read_data"], contextMode: persistent ? "persistent" : "fresh", maxToolCalls: 1 },
+  });
+  await f.create("data", "coalesce");
+  await f.invoke("triggers update", "data", { changes: {
+    startingTool: { toolID: "read_data", arguments: { value: "original" } },
+  } });
+  return f;
+}
+async function executeQueued(f: Awaited<ReturnType<typeof fixture>>, runID: string) {
+  await f.invoke("runs pause", runID);
+  f.state.away = true;
+  f.service.presence = { ...f.service.presence, state: "away" };
+  await f.invoke("runs resume", runID);
+  await until(async () => (await f.service.run(runID)).state === "completed");
+}
+
+test("starting tools validate configuration and can be cleared", async (t) => {
+  const f = await dataTrigger(t);
+  await assert.rejects(f.invoke("triggers update", "data", { changes: {
+    startingTool: { toolID: "missing", arguments: {} },
+  } }), /Starting tool/);
+  await assert.rejects(f.invoke("triggers update", "data", { changes: {
+    startingTool: { toolID: "read_data", arguments: { value: 1 } },
+  } }), /invalid_starting_tool_arguments/);
+  const agent = (await f.invoke("agents get", "reviewer")).item;
+  await assert.rejects(f.invoke("agents update", "reviewer", {
+    agentVersion: agent.agentVersion, changes: { toolIDs: [] },
+  }), /invalid_configuration/);
+  await f.invoke("triggers update", "data", { changes: { startingTool: null } });
+  assert.equal((await f.invoke("triggers get", "data")).item.startingTool, null);
+});
+
+test("starting tool runs once before inference with admitted arguments and paired transcript", async (t) => {
+  const f = await dataTrigger(t);
+  const occurrenceID = randomUUID();
+  const result = await f.invoke("triggers fire", "data", { occurrenceID });
+  assert.equal((await f.service.run(result.runID)).messages.length, 2);
+  await f.invoke("triggers fire", "data", { occurrenceID: randomUUID() });
+  await f.invoke("triggers update", "data", { changes: {
+    startingTool: { toolID: "read_data", arguments: { value: "changed" } },
+  } });
+  await f.restart();
+  await executeQueued(f, result.runID);
+  const run = await f.service.run(result.runID);
+  assert.equal(f.calls.length, 1);
+  const call = run.messages.flatMap(m => m.toolCalls).find(c => c.name === "read_data")!;
+  assert.ok(call);
+  assert.equal(run.events.filter(e => e.type === "toolStarted").length, 1);
+  assert.equal(run.messages.find(m => m.toolCallID === call.callID)?.content, "data: original");
+  assert.ok(f.calls[0].messages.some((m: any) => m.role === "tool" && m.content === "data: original"));
+  assert.equal((await f.invoke("triggers fire", "data", { occurrenceID })).outcome, "replayed");
+});
+
+test("persistent trigger turns each run their starting tool, ordinary replies do not", async (t) => {
+  const f = await dataTrigger(t, true);
+  const first = await f.invoke("triggers fire", "data");
+  await f.invoke("triggers update", "data", { changes: {
+    startingTool: { toolID: "read_data", arguments: { value: "next" } },
+  } });
+  await f.invoke("triggers fire", "data");
+  await executeQueued(f, first.runID);
+  await until(async () => (await f.service.run(first.runID)).messages.filter(m => m.role === "tool").length === 2);
+  await until(async () => (await f.service.run(first.runID)).state === "completed");
+  assert.deepEqual((await f.service.run(first.runID)).messages.filter(m => m.role === "tool").map(m => m.content), ["data: original", "data: next"]);
+  await f.invoke("runs reply", first.runID, { message: { messageID: randomUUID(), content: "Explain", attachments: [] } });
+  await until(async () => (await f.service.run(first.runID)).state === "completed");
+  assert.equal((await f.service.run(first.runID)).events.filter(e => e.type === "toolStarted").length, 2);
+});
+
+test("starting tool with an uncertain outcome is never replayed after restart", async (t) => {
+  const f = await dataTrigger(t);
+  const fired = await f.invoke("triggers fire", "data");
+  const run = await f.service.run(fired.runID);
+  await f.service["toolStep"].prepareStartingTool(run);
+  const call = run.messages.at(-1)!.toolCalls[0]!;
+  f.service["records"].event(run, "toolStarted", { callID: call.callID, name: call.name });
+  await f.service.storage.exclusive(() => f.service["records"].save(run));
+  await f.restart();
+  f.state.away = true;
+  f.service.presence = { ...f.service.presence, state: "away" };
+  await f.invoke("runs resume", fired.runID);
+  await until(async () => (await f.service.run(fired.runID)).error?.code === "tool_outcome_unknown");
+  assert.equal(f.calls.length, 0);
+  assert.equal((await f.service.run(fired.runID)).events.filter(e => e.type === "toolStarted").length, 1);
+});
+
+
+test("starting tool failures become model-visible evidence and dry runs execute nothing", async (t) => {
+  const f = await dataTrigger(t);
+  const preview = await f.invoke("triggers fire", "data", {}, { dryRun: true });
+  assert.equal(preview.changed, false);
+  assert.equal(f.service.storage.summaries.size, 0);
+  await f.invoke("tools update", "read_data", { changes: {
+    argv: ["-e", "process.exit(1)"],
+  } });
+  const fired = await f.invoke("triggers fire", "data");
+  await executeQueued(f, fired.runID);
+  const result = f.calls[0].messages.find((m: any) => m.role === "tool");
+  assert.equal(JSON.parse(result.content).ok, false);
+  assert.equal((await f.service.run(fired.runID)).events.filter(e => e.type === "toolStarted").length, 1);
+});

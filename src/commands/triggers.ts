@@ -163,6 +163,11 @@ export async function handle(
       }
       storeSchema.parse(next);
       validateConfig(next);
+      if (item?.startingTool) {
+        const tool = service.tools.get(item.startingTool.toolID) ?? fail("tool_not_found");
+        if (!z.fromJSONSchema(tool.parameters).safeParse(item.startingTool.arguments).success)
+          fail("invalid_starting_tool_arguments");
+      }
       if (Buffer.byteLength(JSON.stringify(next)) > 8 * 1024 * 1024)
         fail("config_capacity", 413);
       if (!dryRun) await service.storage.saveConfig(next);

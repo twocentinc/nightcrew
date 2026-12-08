@@ -1,6 +1,6 @@
 {
   "name": "nightcrew",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Local agent orchestrator that runs background models while you are away",
   "exports": {
